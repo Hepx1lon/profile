@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sergio García Ruiz — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --amber: #EF9F27; --amber-dim: #BA7517; --amber-faint: rgba(239,159,39,0.08); --amber-faint2: rgba(239,159,39,0.15);
+    --teal: #1D9E75; --teal-faint: rgba(29,158,117,0.08);
+    --coral: #D85A30; --coral-faint: rgba(216,90,48,0.08);
+    --blue: #378ADD; --blue-faint: rgba(55,138,221,0.08);
+    --purple: #7F77DD; --purple-faint: rgba(127,119,221,0.08);
+    --text: #1E293B; --text-sec: #475569; --text-ter: #94A3B8;
+    --bg: #ffffff; --bg-sec: #F8FAFC; --border: rgba(0,0,0,0.1);
+    --gap: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --text: #E2E8F0; --text-sec: #94A3B8; --text-ter: #64748B;
+      --bg: #0F172A; --bg-sec: #1E293B; --border: rgba(255,255,255,0.1);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); padding: 0; max-width: 900px; margin: 0 auto; }
+
+  /* ── LANG TABS ── */
+  .lang-tabs { display: flex; border-bottom: 0.5px solid var(--border); background: var(--bg-sec); padding: 0 24px; }
+  .lang-tab { font-family: 'Space Mono', monospace; font-size: 11px; padding: 14px 20px; cursor: pointer; border-bottom: 2px solid transparent; color: var(--text-ter); letter-spacing: 1px; text-transform: uppercase; transition: all 0.2s; }
+  .lang-tab.active { color: var(--amber); border-bottom-color: var(--amber); }
+
+  /* ── STICKY NAV ── */
+  .sticky-nav { position: sticky; top: 0; z-index: 100; background: var(--bg); border-bottom: 0.5px solid var(--border); padding: 0 24px; display: flex; gap: 0; overflow-x: auto; }
+  .sticky-nav a { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-ter); text-decoration: none; padding: 12px 14px; border-bottom: 2px solid transparent; white-space: nowrap; transition: all 0.2s; }
+  .sticky-nav a:hover { color: var(--amber); border-bottom-color: var(--amber); }
+
+  /* ── CONTENT SECTIONS ── */
+  .content-wrap { padding: 32px 28px 48px; }
+
+  /* ── HERO ── */
+  .hero { border-left: 3px solid var(--amber); padding: 0 0 0 16px; margin-bottom: 28px; }
+  .hero-label { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--amber); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+  .hero-name { font-size: 26px; font-weight: 600; color: var(--text); line-height: 1.2; }
+  .hero-sub { font-size: 13px; color: var(--text-sec); margin-top: 6px; line-height: 1.6; }
+
+  /* ── SECTION TITLES ── */
+  .section-title { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-ter); margin: 28px 0 12px; padding-bottom: 6px; border-bottom: 0.5px solid var(--border); }
+
+  /* ── SUMMARY BOX ── */
+  .summary-box { background: var(--amber-faint2); border-left: 3px solid var(--amber); border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 0 0 20px; }
+  .summary-box p { font-size: 13px; color: var(--text-sec); line-height: 1.7; margin-bottom: 10px; }
+  .summary-box p:last-child { margin-bottom: 0; }
+  .summary-box strong { color: var(--text); }
+
+  /* ── STACK GRID / CARDS ── */
+  .stack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+  .stack-card { border: 0.5px solid var(--border); border-radius: 10px; padding: 14px 16px; position: relative; overflow: hidden; }
+  .stack-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; border-radius: 10px 10px 0 0; }
+  .sc-amber::before { background: var(--amber); } .sc-teal::before { background: var(--teal); }
+  .sc-coral::before { background: var(--coral); } .sc-purple::before { background: var(--purple); }
+  .sc-blue::before { background: var(--blue); }
+  .sc-amber { background: var(--amber-faint); } .sc-teal { background: var(--teal-faint); }
+  .sc-coral { background: var(--coral-faint); } .sc-purple { background: var(--purple-faint); }
+  .sc-blue { background: var(--blue-faint); }
+  .card-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+  .sc-amber .card-title { color: var(--amber-dim); } .sc-teal .card-title { color: var(--teal); }
+  .sc-coral .card-title { color: var(--coral); } .sc-purple .card-title { color: var(--purple); }
+  .sc-blue .card-title { color: var(--blue); }
+  .wide-card { grid-column: 1 / -1; }
+
+  /* ── TAGS ── */
+  .tag-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag { font-family: 'Space Mono', monospace; font-size: 10px; padding: 3px 7px; border-radius: 4px; color: var(--text); background: var(--bg-sec); border: 0.5px solid var(--border); white-space: nowrap; }
+  .tag-coral { background: var(--coral-faint); color: var(--coral); border-color: rgba(216,90,48,0.25); }
+  .tag-blue { background: var(--blue-faint); color: var(--blue); border-color: rgba(55,138,221,0.25); }
+
+  /* ── PIPELINE ── */
+  .pipe-row { display: flex; align-items: center; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; }
+  .pipe-node { display: flex; flex-direction: column; align-items: center; min-width: 72px; }
+  .pipe-dot { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: #fff; flex-shrink: 0; }
+  .pipe-label { font-size: 9px; color: var(--text-ter); text-align: center; margin-top: 5px; font-family: 'Space Mono', monospace; line-height: 1.4; }
+  .pipe-line { flex: 1; height: 2px; background: var(--border); min-width: 12px; margin-bottom: 24px; }
+
+  /* ── MODE BADGES ── */
+  .mode-badges { margin-bottom: 12px; }
+  .mode-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-family: 'Space Mono', monospace; padding: 4px 10px; border-radius: 4px; margin-right: 6px; margin-bottom: 8px; }
+  .badge-red { background: var(--coral-faint); color: var(--coral); border: 0.5px solid rgba(216,90,48,0.3); }
+  .badge-blue { background: var(--blue-faint); color: var(--blue); border: 0.5px solid rgba(55,138,221,0.3); }
+  .badge-amber { background: var(--amber-faint2); color: var(--amber-dim); border: 0.5px solid rgba(239,159,39,0.3); }
+  .badge-teal { background: var(--teal-faint); color: var(--teal); border: 0.5px solid rgba(29,158,117,0.3); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; }
+  .dot-red { background: var(--coral); } .dot-blue { background: var(--blue); }
+  .dot-amber { background: var(--amber); } .dot-teal { background: var(--teal); }
+
+  /* ── TIER BADGES ── */
+  .tier-badge { font-family: 'Space Mono', monospace; font-size: 10px; padding: 3px 8px; border-radius: 4px; }
+  .tier-expert { background: var(--amber-faint2); color: var(--amber-dim); border: 0.5px solid rgba(239,159,39,0.3); }
+  .tier-advanced { background: var(--teal-faint); color: var(--teal); border: 0.5px solid rgba(29,158,117,0.3); }
+
+  /* ── SKILL ROWS ── */
+  .skill-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .skill-label { font-size: 12px; color: var(--text-sec); flex: 1; }
+
+  /* ── CASE CARDS ── */
+  .case-card { border: 0.5px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
+  .case-header { padding: 16px 18px 12px; border-bottom: 0.5px solid var(--border); }
+  .case-num { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; }
+  .c1 .case-num { color: var(--coral); } .c2 .case-num { color: var(--blue); }
+  .case-title { font-size: 16px; font-weight: 600; color: var(--text); }
+  .case-sub { font-size: 12px; color: var(--text-sec); margin-top: 4px; line-height: 1.5; }
+  .case-body { padding: 14px 18px; }
+
+  /* ── PIPELINE IN CASE CARD ── */
+  .pipeline { display: flex; align-items: center; flex-wrap: wrap; row-gap: 6px; margin-bottom: 12px; }
+  .pip-node { display: flex; flex-direction: column; align-items: center; min-width: 60px; }
+  .pip-dot { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; color: #fff; flex-shrink: 0; }
+  .pip-label { font-size: 8px; color: var(--text-ter); text-align: center; margin-top: 4px; font-family: 'Space Mono', monospace; line-height: 1.4; }
+  .pip-line { flex: 1; height: 1.5px; background: var(--border); min-width: 10px; margin-bottom: 20px; }
+
+  /* ── TWO COL ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-bottom: 12px; }
+  .col-title { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-ter); margin-bottom: 8px; }
+
+  /* ── FINDING ROWS ── */
+  .finding-row { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 9px; }
+  .finding-num { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--amber); flex-shrink: 0; width: 20px; font-weight: 700; padding-top: 2px; }
+  .finding-text { font-size: 12px; color: var(--text-sec); line-height: 1.6; }
+  .finding-text strong { color: var(--text); font-weight: 600; }
+
+  /* ── VERDICT BOX ── */
+  .verdict-box { border-radius: 8px; padding: 12px 16px; margin-top: 12px; }
+  .c1 .verdict-box { background: var(--coral-faint); border: 0.5px solid rgba(216,90,48,0.2); }
+  .c2 .verdict-box { background: var(--blue-faint); border: 0.5px solid rgba(55,138,221,0.2); }
+  .verdict-label { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 5px; }
+  .c1 .verdict-label { color: var(--coral); } .c2 .verdict-label { color: var(--blue); }
+  .verdict-text { font-size: 12px; color: var(--text); line-height: 1.6; font-weight: 500; }
+
+  /* ── STAT ROW ── */
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .stat-card { background: var(--bg-sec); border-radius: 8px; padding: 12px; text-align: center; border: 0.5px solid var(--border); }
+  .stat-val { font-family: 'Space Mono', monospace; font-size: 18px; font-weight: 700; margin-bottom: 3px; }
+  .c1 .stat-val { color: var(--coral); } .c2 .stat-val { color: var(--blue); }
+  .stat-label { font-size: 10px; color: var(--text-sec); line-height: 1.4; }
+
+  /* ── CREDENTIALS GRID ── */
+  .creds-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+  .cred-card { background: var(--bg-sec); border-radius: 8px; padding: 12px 14px; border: 0.5px solid var(--border); }
+  .cred-title { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+  .cred-desc { font-size: 11px; color: var(--text-sec); line-height: 1.6; }
+
+  /* ── CODEBASE STATS ── */
+  .stat-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+  .stat-chip { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 8px; padding: 14px 18px; text-align: center; flex: 1; min-width: 140px; }
+  .chip-val { font-family: 'Space Mono', monospace; font-size: 22px; font-weight: 700; color: var(--amber); line-height: 1; margin-bottom: 4px; }
+  .chip-label { font-size: 11px; color: var(--text-sec); }
+  .lang-table { width: 100%; border-collapse: collapse; }
+  .lang-table th { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-ter); text-align: left; padding: 6px 8px; border-bottom: 0.5px solid var(--border); }
+  .lang-table td { font-size: 12px; padding: 8px 8px; border-bottom: 0.5px solid var(--border); color: var(--text-sec); vertical-align: middle; }
+  .lang-table tr:last-child td { border-bottom: none; }
+  .lang-name { font-weight: 600; color: var(--text); }
+  .lang-bar-wrap { width: 120px; }
+  .lang-bar-track { height: 5px; background: var(--bg-sec); border-radius: 3px; border: 0.5px solid var(--border); overflow: hidden; }
+  .lang-bar-fill { height: 100%; border-radius: 3px; background: var(--amber); }
+  .lang-mono { font-family: 'Space Mono', monospace; font-size: 11px; }
+
+  /* ── INSIGHT GRID ── */
+  .insight-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--gap); }
+  .insight-card { border: 0.5px solid var(--border); border-radius: 10px; padding: 14px; background: var(--bg-sec); }
+  .insight-icon { font-size: 18px; margin-bottom: 8px; display: block; }
+  .insight-title { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+  .insight-desc { font-size: 11px; color: var(--text-sec); line-height: 1.6; }
+
+  /* ── QUOTE BLOCK ── */
+  .quote-block { border-left: 2px solid var(--amber); padding: 12px 16px; background: var(--amber-faint2); border-radius: 0 8px 8px 0; margin-top: 24px; }
+  .quote-text { font-size: 13px; color: var(--text-sec); line-height: 1.7; font-style: italic; }
+
+  /* ── BODY TEXT ── */
+  .body-text { font-size: 13px; color: var(--text-sec); line-height: 1.7; margin-bottom: 12px; }
+
+  /* ── BULLET ── */
+  .bullet { display: flex; gap: 10px; margin-bottom: 8px; padding-left: 4px; }
+  .bullet-arrow { color: var(--amber); flex-shrink: 0; font-size: 13px; padding-top: 2px; }
+  .bullet-text { font-size: 13px; color: var(--text-sec); line-height: 1.6; }
+
+  /* ── FOOTER ── */
+  .footer { padding: 24px 28px 32px; text-align: center; border-top: 0.5px solid var(--border); margin-top: 8px; }
+  .footer-copy { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--text-ter); margin-top: 12px; letter-spacing: 1px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .stack-grid, .insight-grid, .two-col, .creds-grid { grid-template-columns: 1fr; }
+    .wide-card { grid-column: 1; }
+    .stat-row { grid-template-columns: 1fr 1fr; }
+    .lang-bar-wrap { width: 80px; }
+    .stat-chips { flex-direction: column; }
+    .stat-chip { min-width: unset; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── LANGUAGE TABS ── -->
+<div class="lang-tabs">
+  <div class="lang-tab active" onclick="switchLang('en')">English</div>
+  <div class="lang-tab" onclick="switchLang('es')">Español</div>
+</div>
+
+<!-- ── STICKY NAV ── -->
+<nav class="sticky-nav" id="nav-en" data-lang="en">
+  <a href="#profile-en">Profile</a>
+  <a href="#stack-en">Tech Stack</a>
+  <a href="#security-en">Security</a>
+  <a href="#forensics-en">Forensics</a>
+  <a href="#stats-en">Codebase Stats</a>
+  <a href="#contact-en">Contact</a>
+</nav>
+<nav class="sticky-nav" id="nav-es" data-lang="es" style="display:none">
+  <a href="#profile-es">Perfil</a>
+  <a href="#stack-es">Stack Técnico</a>
+  <a href="#security-es">Seguridad</a>
+  <a href="#forensics-es">Forense</a>
+  <a href="#stats-es">Estadísticas</a>
+  <a href="#contact-es">Contacto</a>
+</nav>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  ENGLISH                                        -->
+<!-- ═══════════════════════════════════════════════ -->
+<div id="lang-en" class="lang-section" data-lang="en">
+<div class="content-wrap">
+
+  <!-- 1. HERO / PROFILE -->
+  <section id="profile-en">
+    <div class="hero">
+      <div class="hero-label">Professional Profile</div>
+      <div class="hero-name">Sergio García Ruiz</div>
+      <div class="hero-sub">SemillIA · Monterrey, Nuevo León, México · semillia.online</div>
+    </div>
+    <div class="summary-box">
+      <p>Bilingual (ES/EN) technical professional based in the Monterrey metro area, operating at a rare intersection: deep software and hardware engineering, active offensive security skills, and direct commercial exposure to the US nearshore industrial corridor — specifically the Apodaca–Monterrey manufacturing belt.</p>
+      <p>Builder by nature. Designs PCBs, writes firmware, builds cloud-native APIs, engineers IoT evidence instruments, and delivers court-grade forensic reports — all as a solo operator. 90,653 authored lines across 2,053 source files in production systems. Two peritajes delivered — one resulting in criminal conviction.</p>
+      <p><strong>"Doesn't wait for the right tool to exist. Builds it."</strong></p>
+    </div>
+  </section>
+
+  <!-- 2. TECH STACK -->
+  <section id="stack-en">
+    <div class="section-title">Tech Stack — Full Vertical</div>
+    <div class="stack-grid">
+      <div class="stack-card sc-amber">
+        <div class="card-title">Cloud &amp; Backend</div>
+        <div class="tag-wrap">
+          <span class="tag">GCP Cloud Run</span><span class="tag">NestJS</span><span class="tag">Docker</span>
+          <span class="tag">Caddy</span><span class="tag">MQTT</span><span class="tag">InfluxDB</span>
+          <span class="tag">PostgreSQL</span><span class="tag">REST / WebSocket</span><span class="tag">JWT Auth</span>
+        </div>
+      </div>
+      <div class="stack-card sc-teal">
+        <div class="card-title">Frontend</div>
+        <div class="tag-wrap">
+          <span class="tag">Angular</span><span class="tag">TypeScript</span><span class="tag">Nx monorepo</span>
+          <span class="tag">Tailwind CSS</span><span class="tag">Alpine.js</span><span class="tag">PocketBase</span>
+          <span class="tag">Electron</span>
+        </div>
+      </div>
+      <div class="stack-card sc-coral">
+        <div class="card-title">Embedded / Firmware</div>
+        <div class="tag-wrap">
+          <span class="tag">ESP32-CAM</span><span class="tag">ESP32-WROOM-32U</span><span class="tag">Arduino C/C++</span>
+          <span class="tag">ADS1115</span><span class="tag">SIM7080G LTE</span><span class="tag">DS18B20</span>
+          <span class="tag">ORP/pH sensors</span><span class="tag">MQ2</span><span class="tag">DHT11</span>
+          <span class="tag">LCD I2C</span><span class="tag">PlatformIO</span>
+        </div>
+      </div>
+      <div class="stack-card sc-purple">
+        <div class="card-title">Hardware Design</div>
+        <div class="tag-wrap">
+          <span class="tag">KiCad 9 (PCB)</span><span class="tag">FreeCAD 1.0</span><span class="tag">BOM/DFM</span>
+          <span class="tag">Gas-phase optics</span><span class="tag">Reagent carousel</span><span class="tag">Gutzeit chemistry</span>
+        </div>
+      </div>
+      <div class="stack-card sc-teal">
+        <div class="card-title">Computer Vision &amp; Data Science</div>
+        <div class="tag-wrap">
+          <span class="tag">OpenCV</span><span class="tag">CIE LAB</span><span class="tag">Colorimetric analysis</span>
+          <span class="tag">Calibration curves</span><span class="tag">Vertex AI</span><span class="tag">Python</span>
+        </div>
+      </div>
+      <div class="stack-card sc-amber">
+        <div class="card-title">IaC &amp; Testing</div>
+        <div class="tag-wrap">
+          <span class="tag">Terraform/HCL</span><span class="tag">GitHub Actions CI</span>
+          <span class="tag">Playwright E2E</span><span class="tag">Jest</span><span class="tag">Pytest</span>
+        </div>
+      </div>
+      <div class="stack-card sc-blue wide-card">
+        <div class="card-title">Security &amp; Forensics</div>
+        <div class="tag-wrap">
+          <span class="tag">Kali Linux</span><span class="tag">Parrot OS</span><span class="tag">Monitor mode/injection</span>
+          <span class="tag">Nmap</span><span class="tag">Masscan</span><span class="tag">theHarvester</span>
+          <span class="tag">Maltego</span><span class="tag">recon-ng</span><span class="tag">Metasploit</span>
+          <span class="tag">ADB</span><span class="tag">Autopsy</span><span class="tag">Sleuth Kit</span>
+          <span class="tag">dc3dd</span><span class="tag">HashDeep</span><span class="tag">AFLogical</span>
+          <span class="tag">wa-crypt-tools</span><span class="tag">SHA-256 chain of custody</span><span class="tag">OSINT</span>
+        </div>
+      </div>
+      <div class="stack-card sc-purple">
+        <div class="card-title">Dev Environment</div>
+        <div class="tag-wrap">
+          <span class="tag">Ubuntu 24.04</span><span class="tag">Claude Code CLI</span><span class="tag">Zed Editor</span>
+          <span class="tag">PlatformIO</span><span class="tag">GCP SDK</span><span class="tag">Git</span>
+          <span class="tag">Docker Compose</span><span class="tag">Nx</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. DATA PIPELINE -->
+  <div class="section-title" style="margin-top:28px">Data Pipeline — Raw Input to Actionable Output</div>
+  <div class="stack-card sc-amber wide-card" style="margin-bottom:10px">
+    <div class="card-title">How Sergio converts raw/messy data into actionable intelligence</div>
+    <div class="pipe-row">
+      <div class="pipe-node"><div class="pipe-dot" style="background:#888780">RAW</div><div class="pipe-label">sensor/ADC<br>analog noise</div></div>
+      <div class="pipe-line"></div>
+      <div class="pipe-node"><div class="pipe-dot" style="background:#D85A30">FW</div><div class="pipe-label">ESP32<br>firmware</div></div>
+      <div class="pipe-line"></div>
+      <div class="pipe-node"><div class="pipe-dot" style="background:#BA7517">MQ</div><div class="pipe-label">MQTT<br>ingestion</div></div>
+      <div class="pipe-line"></div>
+      <div class="pipe-node"><div class="pipe-dot" style="background:#1D9E75">DB</div><div class="pipe-label">InfluxDB<br>time-series</div></div>
+      <div class="pipe-line"></div>
+      <div class="pipe-node"><div class="pipe-dot" style="background:#7F77DD">API</div><div class="pipe-label">NestJS<br>processing</div></div>
+      <div class="pipe-line"></div>
+      <div class="pipe-node"><div class="pipe-dot" style="background:#378ADD">UI</div><div class="pipe-label">Angular<br>dashboard</div></div>
+      <div class="pipe-line"></div>
+      <div class="pipe-node"><div class="pipe-dot" style="background:#3B6D11">OUT</div><div class="pipe-label">NOM-127<br>alert / report</div></div>
+    </div>
+    <div class="tag-wrap" style="margin-top:8px">
+      <span class="tag">SINA public data → partnership narrative</span>
+      <span class="tag">crypt14 backups → court-ready SQLite</span>
+      <span class="tag">colorimetry image → µg/L arsenic value</span>
+      <span class="tag">CONAGUA raw CSV → TAM/SAM/SOM model</span>
+    </div>
+  </div>
+
+  <!-- 4. RED + BLUE TEAM -->
+  <section id="security-en">
+    <div class="section-title">Red + Blue Teamer</div>
+    <div class="mode-badges">
+      <span class="mode-badge badge-red"><span class="dot dot-red"></span>Red — Offense</span>
+      <span class="mode-badge badge-blue"><span class="dot dot-blue"></span>Blue — Defense</span>
+      <span class="mode-badge badge-amber"><span class="dot dot-amber"></span>Forensics</span>
+      <span class="mode-badge badge-teal"><span class="dot dot-teal"></span>IT Architecture</span>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-card sc-coral">
+        <div class="card-title">Red Team</div>
+        <div class="skill-row"><span class="skill-label">Network recon</span><span class="tier-badge tier-expert">Expert</span></div>
+        <div class="skill-row"><span class="skill-label">Wireless 802.11</span><span class="tier-badge tier-advanced">Advanced</span></div>
+        <div class="skill-row"><span class="skill-label">Web app testing</span><span class="tier-badge tier-advanced">Advanced</span></div>
+        <div class="skill-row"><span class="skill-label">IoT / firmware</span><span class="tier-badge tier-expert">Expert</span></div>
+      </div>
+      <div class="stack-card sc-blue">
+        <div class="card-title">Blue / Forensics</div>
+        <div class="skill-row"><span class="skill-label">Evidence handling</span><span class="tier-badge tier-expert">Expert</span></div>
+        <div class="skill-row"><span class="skill-label">Mobile forensics</span><span class="tier-badge tier-advanced">Advanced</span></div>
+        <div class="skill-row"><span class="skill-label">OSINT</span><span class="tier-badge tier-expert">Expert</span></div>
+        <div class="skill-row"><span class="skill-label">Legal documentation</span><span class="tier-badge tier-advanced">Advanced</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FORENSIC CASE STUDIES -->
+  <section id="forensics-en">
+    <div class="section-title">Forensic Case Studies</div>
+
+    <!-- Case 01 -->
+    <div class="case-card c1">
+      <div class="case-header">
+        <div class="case-num">Case 01 · Environmental Forensics</div>
+        <div class="case-title">Air Quality Peritaje — Residential Narcotics Operation</div>
+        <div class="case-sub">Client: Elvira Marisa Garza Ramos · Bernardo Reyes, Monterrey · Oct 30 – Nov 21, 2024 (21 days)</div>
+      </div>
+      <div class="case-body">
+        <div class="section-title" style="margin-top:0">Custom instrument built for this case</div>
+        <div class="pipeline">
+          <div class="pip-node"><div class="pip-dot" style="background:#D85A30">HW</div><div class="pip-label">Arduino R3<br>+ ESP32</div></div>
+          <div class="pip-line"></div>
+          <div class="pip-node"><div class="pip-dot" style="background:#D85A30">SN</div><div class="pip-label">MQ2 gas<br>sensor</div></div>
+          <div class="pip-line"></div>
+          <div class="pip-node"><div class="pip-dot" style="background:#D85A30">HM</div><div class="pip-label">DHT11<br>humidity comp.</div></div>
+          <div class="pip-line"></div>
+          <div class="pip-node"><div class="pip-dot" style="background:#D85A30">SW</div><div class="pip-label">Arduino IDE<br>CoolTerm</div></div>
+          <div class="pip-line"></div>
+          <div class="pip-node"><div class="pip-dot" style="background:#D85A30">OUT</div><div class="pip-label">LCD + serial<br>data log</div></div>
+        </div>
+        <div class="two-col">
+          <div>
+            <div class="col-title">Gases Monitored</div>
+            <div class="tag-wrap" style="margin-bottom:12px">
+              <span class="tag tag-coral">LPG/Propano</span><span class="tag tag-coral">Butano</span>
+              <span class="tag tag-coral">Metano CH4</span><span class="tag tag-coral">Hidrógeno</span>
+              <span class="tag tag-coral">Humo combustión</span>
+            </div>
+            <div class="col-title">Methodology</div>
+            <div class="tag-wrap">
+              <span class="tag">360° ventilation placement</span><span class="tag">3hr interval readings</span>
+              <span class="tag">Humidity compensation</span><span class="tag">PPM calibration</span>
+              <span class="tag">LEL threshold analysis</span>
+            </div>
+          </div>
+          <div>
+            <div class="col-title">Key Thresholds Applied</div>
+            <div class="finding-row"><div class="finding-num">CH4</div><div class="finding-text">Inspection justified <strong>&gt;500 ppm</strong> (LEL 5% vol)</div></div>
+            <div class="finding-row"><div class="finding-num">C3H8</div><div class="finding-text">Inspection justified <strong>&gt;500 ppm</strong> (LEL 1.8% vol)</div></div>
+            <div class="finding-row"><div class="finding-num">C4H10</div><div class="finding-text">Inspection justified <strong>&gt;300 ppm</strong> (LEL 1.8% vol)</div></div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-card"><div class="stat-val">21</div><div class="stat-label">Days continuous deployment</div></div>
+          <div class="stat-card"><div class="stat-val">168+</div><div class="stat-label">Data points (3hr intervals)</div></div>
+          <div class="stat-card"><div class="stat-val">5</div><div class="stat-label">Gas types monitored</div></div>
+        </div>
+        <div class="verdict-box">
+          <div class="verdict-label">Expert Conclusion</div>
+          <div class="verdict-text">Air quality in the residence during normal daily activity was found unfit for human health. The custom-built MQ2 instrument localized and provided decisive evidence that enabled authorities to shut down an illegal narcotics operation in the residential area. Formal peritaje delivered as court-admissible documentation.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case 02 -->
+    <div class="case-card c2">
+      <div class="case-header">
+        <div class="case-num">Case 02 · Mobile Digital Forensics</div>
+        <div class="case-title">WhatsApp Privacy Breach — Criminal Conviction</div>
+        <div class="case-sub">Target device: Motorola e6s · Android 9 · MAC cc:06:1f:2a:0:5d:81</div>
+      </div>
+      <div class="case-body">
+        <div class="section-title" style="margin-top:0">Forensic toolkit</div>
+        <div class="two-col">
+          <div>
+            <div class="col-title">Hardware</div>
+            <div class="tag-wrap" style="margin-bottom:12px">
+              <span class="tag tag-blue">DESKTOP-34TLCC3 (i5-8365U)</span>
+              <span class="tag tag-blue">SSS workstation (i3-N305)</span>
+            </div>
+            <div class="col-title">OS / Platform</div>
+            <div class="tag-wrap">
+              <span class="tag tag-blue">Kali Linux</span><span class="tag tag-blue">Parrot OS</span><span class="tag tag-blue">Windows 11</span>
+            </div>
+          </div>
+          <div>
+            <div class="col-title">Forensic Tools</div>
+            <div class="tag-wrap">
+              <span class="tag tag-blue">Autopsy</span><span class="tag tag-blue">Sleuth Kit</span>
+              <span class="tag tag-blue">ADB (root)</span><span class="tag tag-blue">dc3dd</span>
+              <span class="tag tag-blue">HashDeep</span><span class="tag tag-blue">AFLogical</span>
+              <span class="tag tag-blue">MD5 / SHA-256</span>
+            </div>
+          </div>
+        </div>
+        <div class="section-title">Investigation chain — 8 steps</div>
+        <div class="finding-row"><div class="finding-num">01</div><div class="finding-text">Timeline established with maximum precision relative to reported incident dates</div></div>
+        <div class="finding-row"><div class="finding-num">02</div><div class="finding-text">Visual inspection of device state and configuration — baseline documented before any tooling</div></div>
+        <div class="finding-row"><div class="finding-num">03</div><div class="finding-text"><strong>dc3dd</strong> used to clone device image without modifying original — preserves admissibility</div></div>
+        <div class="finding-row"><div class="finding-num">04</div><div class="finding-text">Backup recovery attempted via local and cloud sources using full toolkit</div></div>
+        <div class="finding-row"><div class="finding-num">05</div><div class="finding-text"><strong>MD5 hash</strong> extracted from WhatsApp application via HashDeep chain-of-custody protocol</div></div>
+        <div class="finding-row"><div class="finding-num">06</div><div class="finding-text">Dual encryption layers analyzed: <strong>MD5</strong> (local integrity) + <strong>E2EE Signal protocol</strong> (session certificates)</div></div>
+        <div class="finding-row"><div class="finding-num">07</div><div class="finding-text">Live WhatsApp test — counterpart number showed <strong>absent E2EE certificate</strong>. E2EE cannot be accidentally removed — absence proves account deletion</div></div>
+        <div class="finding-row"><div class="finding-num">08</div><div class="finding-text">MD5 decryption of Motorola confirmed <strong>both security certificates intact</strong> — proving the device owner was not the first to delete the conversation</div></div>
+        <div class="verdict-box">
+          <div class="verdict-label">Technical Conclusion</div>
+          <div class="verdict-text">The absence of the E2EE certificate on the counterpart's number — combined with intact dual certificates on the subject device — constitutes cryptographic proof that the opposing party deleted their account. Evidence chain preserved via dc3dd + HashDeep from acquisition to report. The digital evidence provided was decisive in achieving a criminal conviction.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. FORENSIC CREDENTIALS -->
+    <div class="section-title">Forensic Credentials — What These Cases Establish</div>
+    <div class="creds-grid">
+      <div class="cred-card"><div class="cred-title">Custom instrument design</div><div class="cred-desc">Builds IoT evidence collection devices from scratch when no commercial tool fits the legal need.</div></div>
+      <div class="cred-card"><div class="cred-title">Chain of custody discipline</div><div class="cred-desc">dc3dd imaging, HashDeep verification, SHA-256/MD5 — protocol holds up under court scrutiny.</div></div>
+      <div class="cred-card"><div class="cred-title">Cryptographic forensic reasoning</div><div class="cred-desc">E2EE certificate state analysis used as logical proof of party action — applied cryptography in a legal argument.</div></div>
+      <div class="cred-card"><div class="cred-title">Dual-OS forensic environment</div><div class="cred-desc">Kali + Parrot + Windows across two machines — separates analysis from reference systems correctly.</div></div>
+      <div class="cred-card"><div class="cred-title">Mobile platform depth</div><div class="cred-desc">ADB root access, AFLogical content provider extraction, Android internals — not surface-level tooling.</div></div>
+      <div class="cred-card"><div class="cred-title">Expert witness reporting</div><div class="cred-desc">Produces peritaje-grade documentation — formal, cited, legally structured.</div></div>
+    </div>
+  </section>
+
+  <!-- 7. CODEBASE STATS -->
+  <section id="stats-en">
+    <div class="section-title">Codebase — By the Numbers</div>
+    <div class="stat-chips">
+      <div class="stat-chip"><div class="chip-val">340K</div><div class="chip-label">Total Lines</div></div>
+      <div class="stat-chip"><div class="chip-val">90,653</div><div class="chip-label">Authored LOC</div></div>
+      <div class="stat-chip"><div class="chip-val">2,053</div><div class="chip-label">Source Files</div></div>
+      <div class="stat-chip"><div class="chip-val">1</div><div class="chip-label">Developer (Solo)</div></div>
+    </div>
+    <table class="lang-table">
+      <thead>
+        <tr>
+          <th>Language</th><th>Files</th><th>Code</th><th>Share</th><th style="min-width:120px"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="lang-name">TypeScript</td><td class="lang-mono">267</td><td class="lang-mono">31,671</td><td class="lang-mono">35%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:35%;background:var(--teal)"></div></div></td></tr>
+        <tr><td class="lang-name">C / C++</td><td class="lang-mono">312</td><td class="lang-mono">20,690</td><td class="lang-mono">23%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:23%;background:var(--coral)"></div></div></td></tr>
+        <tr><td class="lang-name">Python</td><td class="lang-mono">84</td><td class="lang-mono">12,400</td><td class="lang-mono">14%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:14%;background:var(--blue)"></div></div></td></tr>
+        <tr><td class="lang-name">HTML / CSS</td><td class="lang-mono">190</td><td class="lang-mono">9,800</td><td class="lang-mono">11%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:11%;background:var(--amber)"></div></div></td></tr>
+        <tr><td class="lang-name">Arduino Sketch</td><td class="lang-mono">92</td><td class="lang-mono">5,145</td><td class="lang-mono">6%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:6%;background:var(--coral)"></div></div></td></tr>
+        <tr><td class="lang-name">Terraform / HCL</td><td class="lang-mono">14</td><td class="lang-mono">3,200</td><td class="lang-mono">4%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:4%;background:var(--amber)"></div></div></td></tr>
+        <tr><td class="lang-name">SQL / Prisma</td><td class="lang-mono">28</td><td class="lang-mono">2,800</td><td class="lang-mono">3%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:3%;background:var(--teal)"></div></div></td></tr>
+        <tr><td class="lang-name">Bash / Shell</td><td class="lang-mono">45</td><td class="lang-mono">2,400</td><td class="lang-mono">3%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:3%;background:var(--purple)"></div></div></td></tr>
+        <tr><td class="lang-name">Markdown</td><td class="lang-mono">120</td><td class="lang-mono">2,547</td><td class="lang-mono">3%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:3%;background:var(--text-ter)"></div></div></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8. EXPERTISE AREAS -->
+  <div class="section-title">Expertise — What Makes This Profile Different</div>
+  <div class="insight-grid">
+    <div class="insight-card"><span class="insight-icon">⚙</span><div class="insight-title">No perfect tools</div><div class="insight-desc">Builds CandyPOS when off-shelf POS doesn't fit. Designs custom PCBs when commercial sensors cost 100x.</div></div>
+    <div class="insight-card"><span class="insight-icon">↺</span><div class="insight-title">Cross-domain pivots</div><div class="insight-desc">Flips from firmware debug to legal evidence protocol to investor one-pager to court filing — same day, no context collapse.</div></div>
+    <div class="insight-card"><span class="insight-icon">◈</span><div class="insight-title">Solo full-stack</div><div class="insight-desc">90,653 authored lines across hardware, firmware, backend, frontend, cloud, and DevOps. No hand-offs. Full ownership.</div></div>
+    <div class="insight-card"><span class="insight-icon">⬡</span><div class="insight-title">Constraint-aware</div><div class="insight-desc">Designs for 3-month autonomous field operation, LTE-only comms, Mexican reagent supply chain, and regulatory compliance simultaneously.</div></div>
+    <div class="insight-card"><span class="insight-icon">⊕</span><div class="insight-title">Market intelligence</div><div class="insight-desc">Spots 50:1 Spanish/English cybersec content gaps. Maps Apodaca industrial corridor US nearshore demand.</div></div>
+    <div class="insight-card"><span class="insight-icon">◉</span><div class="insight-title">Production discipline</div><div class="insight-desc">SHA-256 chain of custody, legal entity formation, SLA-backed pilot — not just built, but built to hold up under scrutiny.</div></div>
+  </div>
+
+  <!-- 9. NEARSHORE POSITIONING -->
+  <div class="section-title" style="margin-top:28px">Nearshore — Apodaca–Monterrey Industrial Corridor</div>
+  <div class="body-text">The Apodaca–Monterrey industrial corridor hosts BMW, Kia, Caterpillar, Whirlpool, and dozens of Tier 1/2 suppliers. US companies need technical professionals who operate fluently across the border in language, culture, and timezone. The combination of bilingual fluency + embedded/cloud engineering + active security skills + forensic credentials is essentially nonexistent in the local talent pool. Monterrey receives 38% of Mexico's FDI. The 77% IT talent deficit means qualified professionals are scarcer than the demand.</div>
+
+  <!-- FOOTER -->
+  <section id="contact-en">
+    <div class="quote-block">
+      <div class="quote-text">"The gringos invented the term 'vibe coder'. Clearly they never debugged an ESP32 at 2am."</div>
+    </div>
+    <div class="footer">
+      <div class="footer-copy">SemillIA · 2026 · Monterrey, MX · semillia.online</div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  ESPAÑOL                                        -->
+<!-- ═══════════════════════════════════════════════ -->
+<div id="lang-es" class="lang-section" data-lang="es" style="display:none">
+<div class="content-wrap">
+
+  <!-- 1. HERO / PERFIL -->
+  <section id="profile-es">
+    <div class="hero">
+      <div class="hero-label">Perfil Profesional</div>
+      <div class="hero-name">Sergio García Ruiz</div>
+      <div class="hero-sub">SemillIA · Monterrey, Nuevo León, México · semillia.online</div>
+    </div>
+    <div class="summary-box">
+      <p>Profesional técnico bilingüe (ES/EN) con base en el área metropolitana de Monterrey, que opera en una intersección poco común: ingeniería profunda de software y hardware, habilidades activas en seguridad ofensiva, y exposición comercial directa al corredor industrial nearshore — específicamente el cinturón manufacturero Apodaca–Monterrey.</p>
+      <p>Constructor por naturaleza. Diseña PCBs, escribe firmware, construye APIs cloud-native, fabrica instrumentos IoT de evidencia y produce peritajes forenses con validez judicial — todo como operador individual. 90,653 líneas de código autoría propia en 2,053 archivos fuente en producción. Dos peritajes entregados — uno resultando en sentencia condenatoria.</p>
+      <p><strong>"No espera a que la herramienta correcta exista. La construye."</strong></p>
+    </div>
+  </section>
+
+  <!-- 2. STACK TÉCNICO -->
+  <section id="stack-es">
+    <div class="section-title">Stack Técnico — Vertical Completo</div>
+    <div class="stack-grid">
+      <div class="stack-card sc-amber">
+        <div class="card-title">Cloud &amp; Backend</div>
+        <div class="tag-wrap">
+          <span class="tag">GCP Cloud Run</span><span class="tag">NestJS</span><span class="tag">Docker</span>
+          <span class="tag">Caddy</span><span class="tag">MQTT</span><span class="tag">InfluxDB</span>
+          <span class="tag">PostgreSQL</span><span class="tag">REST / WebSocket</span><span class="tag">JWT Auth</span>
+        </div>
+      </div>
+      <div class="stack-card sc-teal">
+        <div class="card-title">Frontend</div>
+        <div class="tag-wrap">
+          <span class="tag">Angular</span><span class="tag">TypeScript</span><span class="tag">Nx monorepo</span>
+          <span class="tag">Tailwind CSS</span><span class="tag">Alpine.js</span><span class="tag">PocketBase</span>
+          <span class="tag">Electron</span>
+        </div>
+      </div>
+      <div class="stack-card sc-coral">
+        <div class="card-title">Embebido / Firmware</div>
+        <div class="tag-wrap">
+          <span class="tag">ESP32-CAM</span><span class="tag">ESP32-WROOM-32U</span><span class="tag">Arduino C/C++</span>
+          <span class="tag">ADS1115</span><span class="tag">SIM7080G LTE</span><span class="tag">DS18B20</span>
+          <span class="tag">ORP/pH sensors</span><span class="tag">MQ2</span><span class="tag">DHT11</span>
+          <span class="tag">LCD I2C</span><span class="tag">PlatformIO</span>
+        </div>
+      </div>
+      <div class="stack-card sc-purple">
+        <div class="card-title">Diseño de Hardware</div>
+        <div class="tag-wrap">
+          <span class="tag">KiCad 9 (PCB)</span><span class="tag">FreeCAD 1.0</span><span class="tag">BOM/DFM</span>
+          <span class="tag">Gas-phase optics</span><span class="tag">Reagent carousel</span><span class="tag">Gutzeit chemistry</span>
+        </div>
+      </div>
+      <div class="stack-card sc-teal">
+        <div class="card-title">Visión por Computadora y Datos</div>
+        <div class="tag-wrap">
+          <span class="tag">OpenCV</span><span class="tag">CIE LAB</span><span class="tag">Colorimetric analysis</span>
+          <span class="tag">Calibration curves</span><span class="tag">Vertex AI</span><span class="tag">Python</span>
+        </div>
+      </div>
+      <div class="stack-card sc-amber">
+        <div class="card-title">IaC y Pruebas</div>
+        <div class="tag-wrap">
+          <span class="tag">Terraform/HCL</span><span class="tag">GitHub Actions CI</span>
+          <span class="tag">Playwright E2E</span><span class="tag">Jest</span><span class="tag">Pytest</span>
+        </div>
+      </div>
+      <div class="stack-card sc-blue wide-card">
+        <div class="card-title">Seguridad y Forense</div>
+        <div class="tag-wrap">
+          <span class="tag">Kali Linux</span><span class="tag">Parrot OS</span><span class="tag">Monitor mode/injection</span>
+          <span class="tag">Nmap</span><span class="tag">Masscan</span><span class="tag">theHarvester</span>
+          <span class="tag">Maltego</span><span class="tag">recon-ng</span><span class="tag">Metasploit</span>
+          <span class="tag">ADB</span><span class="tag">Autopsy</span><span class="tag">Sleuth Kit</span>
+          <span class="tag">dc3dd</span><span class="tag">HashDeep</span><span class="tag">AFLogical</span>
+          <span class="tag">wa-crypt-tools</span><span class="tag">SHA-256 cadena de custodia</span><span class="tag">OSINT</span>
+        </div>
+      </div>
+      <div class="stack-card sc-purple">
+        <div class="card-title">Entorno de Desarrollo</div>
+        <div class="tag-wrap">
+          <span class="tag">Ubuntu 24.04</span><span class="tag">Claude Code CLI</span><span class="tag">Zed Editor</span>
+          <span class="tag">PlatformIO</span><span class="tag">GCP SDK</span><span class="tag">Git</span>
+          <span class="tag">Docker Compose</span><span class="tag">Nx</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PIPELINE DE DATOS -->
+  <div class="section-title" style="margin-top:28px">Pipeline de Datos — Entrada Cruda a Salida Accionable</div>
+  <div class="stack-card sc-amber wide-card" style="margin-bottom:10px">
+    <div class="card-title">Cómo Sergio convierte datos crudos en inteligencia accionable</div>
+    <div class="pipe-row">
+      <div class="pipe-node"><div class="pipe-dot" style="background:#888780">RAW</div><div class="pipe-label">sensor/ADC<br>ruido analógico</div></div>
+      <div class="pipe-line"></div>
+      <div class="pipe-node"><div class="pipe-dot" style="background:#D85A30">FW</div><div class="pipe-label">ESP32<br>firmware</div></div>
+      <div class="pipe-line"></div>
+      <div class="pipe-node"><div class="pipe-dot" style="background:#BA7517">MQ</div><div class="pipe-label">MQTT<br>ingestión</div></div>
+      <div class="pipe-line"></div>
+      <div class="pipe-node"><div class="pipe-dot" style="background:#1D9E75">DB</div><div class="pipe-label">InfluxDB<br>series-tiempo</div></div>
+      <div class="pipe-line"></div>
+      <div class="pipe-node"><div class="pipe-dot" style="background:#7F77DD">API</div><div class="pipe-label">NestJS<br>procesamiento</div></div>
+      <div class="pipe-line"></div>
+      <div class="pipe-node"><div class="pipe-dot" style="background:#378ADD">UI</div><div class="pipe-label">Angular<br>dashboard</div></div>
+      <div class="pipe-line"></div>
+      <div class="pipe-node"><div class="pipe-dot" style="background:#3B6D11">OUT</div><div class="pipe-label">NOM-127<br>alerta / reporte</div></div>
+    </div>
+    <div class="tag-wrap" style="margin-top:8px">
+      <span class="tag">Datos públicos SINA → narrativa de alianzas</span>
+      <span class="tag">Backups crypt14 → SQLite listo para tribunal</span>
+      <span class="tag">Imagen colorimétrica → valor µg/L arsénico</span>
+      <span class="tag">CSV crudo CONAGUA → modelo TAM/SAM/SOM</span>
+    </div>
+  </div>
+
+  <!-- 4. EQUIPO ROJO + AZUL -->
+  <section id="security-es">
+    <div class="section-title">Equipo Rojo + Azul</div>
+    <div class="mode-badges">
+      <span class="mode-badge badge-red"><span class="dot dot-red"></span>Rojo — Ofensiva</span>
+      <span class="mode-badge badge-blue"><span class="dot dot-blue"></span>Azul — Defensa</span>
+      <span class="mode-badge badge-amber"><span class="dot dot-amber"></span>Forense</span>
+      <span class="mode-badge badge-teal"><span class="dot dot-teal"></span>Arquitectura TI</span>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-card sc-coral">
+        <div class="card-title">Equipo Rojo</div>
+        <div class="skill-row"><span class="skill-label">Reconocimiento de red</span><span class="tier-badge tier-expert">Experto</span></div>
+        <div class="skill-row"><span class="skill-label">Inalámbrico 802.11</span><span class="tier-badge tier-advanced">Avanzado</span></div>
+        <div class="skill-row"><span class="skill-label">Pruebas de app web</span><span class="tier-badge tier-advanced">Avanzado</span></div>
+        <div class="skill-row"><span class="skill-label">IoT / firmware</span><span class="tier-badge tier-expert">Experto</span></div>
+      </div>
+      <div class="stack-card sc-blue">
+        <div class="card-title">Azul / Forense</div>
+        <div class="skill-row"><span class="skill-label">Manejo de evidencias</span><span class="tier-badge tier-expert">Experto</span></div>
+        <div class="skill-row"><span class="skill-label">Forense móvil</span><span class="tier-badge tier-advanced">Avanzado</span></div>
+        <div class="skill-row"><span class="skill-label">OSINT</span><span class="tier-badge tier-expert">Experto</span></div>
+        <div class="skill-row"><span class="skill-label">Documentación legal</span><span class="tier-badge tier-advanced">Avanzado</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CASOS FORENSES -->
+  <section id="forensics-es">
+    <div class="section-title">Casos de Estudio Forense</div>
+
+    <!-- Caso 01 -->
+    <div class="case-card c1">
+      <div class="case-header">
+        <div class="case-num">Caso 01 · Forense Ambiental</div>
+        <div class="case-title">Peritaje de Calidad del Aire — Operación de Narcóticos Residencial</div>
+        <div class="case-sub">Cliente: Elvira Marisa Garza Ramos · Bernardo Reyes, Monterrey · 30 oct – 21 nov, 2024 (21 días)</div>
+      </div>
+      <div class="case-body">
+        <div class="section-title" style="margin-top:0">Instrumento personalizado construido para este caso</div>
+        <div class="pipeline">
+          <div class="pip-node"><div class="pip-dot" style="background:#D85A30">HW</div><div class="pip-label">Arduino R3<br>+ ESP32</div></div>
+          <div class="pip-line"></div>
+          <div class="pip-node"><div class="pip-dot" style="background:#D85A30">SN</div><div class="pip-label">MQ2 gas<br>sensor</div></div>
+          <div class="pip-line"></div>
+          <div class="pip-node"><div class="pip-dot" style="background:#D85A30">HM</div><div class="pip-label">DHT11<br>comp. humedad</div></div>
+          <div class="pip-line"></div>
+          <div class="pip-node"><div class="pip-dot" style="background:#D85A30">SW</div><div class="pip-label">Arduino IDE<br>CoolTerm</div></div>
+          <div class="pip-line"></div>
+          <div class="pip-node"><div class="pip-dot" style="background:#D85A30">OUT</div><div class="pip-label">LCD + registro<br>datos serie</div></div>
+        </div>
+        <div class="two-col">
+          <div>
+            <div class="col-title">Gases Monitoreados</div>
+            <div class="tag-wrap" style="margin-bottom:12px">
+              <span class="tag tag-coral">GLP/Propano</span><span class="tag tag-coral">Butano</span>
+              <span class="tag tag-coral">Metano CH4</span><span class="tag tag-coral">Hidrógeno</span>
+              <span class="tag tag-coral">Humo de combustión</span>
+            </div>
+            <div class="col-title">Metodología</div>
+            <div class="tag-wrap">
+              <span class="tag">Colocación ventilación 360°</span><span class="tag">Lecturas cada 3 horas</span>
+              <span class="tag">Compensación de humedad</span><span class="tag">Calibración PPM</span>
+              <span class="tag">Análisis de umbral LEL</span>
+            </div>
+          </div>
+          <div>
+            <div class="col-title">Umbrales Clave Aplicados</div>
+            <div class="finding-row"><div class="finding-num">CH4</div><div class="finding-text">Inspección justificada <strong>&gt;500 ppm</strong> (LEL 5% vol)</div></div>
+            <div class="finding-row"><div class="finding-num">C3H8</div><div class="finding-text">Inspección justificada <strong>&gt;500 ppm</strong> (LEL 1.8% vol)</div></div>
+            <div class="finding-row"><div class="finding-num">C4H10</div><div class="finding-text">Inspección justificada <strong>&gt;300 ppm</strong> (LEL 1.8% vol)</div></div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-card"><div class="stat-val">21</div><div class="stat-label">Días de despliegue continuo</div></div>
+          <div class="stat-card"><div class="stat-val">168+</div><div class="stat-label">Puntos de datos (intervalos 3h)</div></div>
+          <div class="stat-card"><div class="stat-val">5</div><div class="stat-label">Tipos de gas monitoreados</div></div>
+        </div>
+        <div class="verdict-box">
+          <div class="verdict-label">Conclusión Pericial</div>
+          <div class="verdict-text">La calidad del aire en la residencia durante actividad diaria normal se determinó no apta para la salud humana. El instrumento MQ2 diseñado a medida localizó y proporcionó evidencia determinante que permitió a las autoridades clausurar una operación ilegal de narcóticos en la zona residencial. Peritaje formal entregado como documentación admisible en tribunal.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Caso 02 -->
+    <div class="case-card c2">
+      <div class="case-header">
+        <div class="case-num">Caso 02 · Forense Digital Móvil</div>
+        <div class="case-title">Violación de Privacidad WhatsApp — Sentencia Condenatoria</div>
+        <div class="case-sub">Dispositivo objetivo: Motorola e6s · Android 9 · MAC cc:06:1f:2a:0:5d:81</div>
+      </div>
+      <div class="case-body">
+        <div class="section-title" style="margin-top:0">Kit de herramientas forenses</div>
+        <div class="two-col">
+          <div>
+            <div class="col-title">Hardware</div>
+            <div class="tag-wrap" style="margin-bottom:12px">
+              <span class="tag tag-blue">DESKTOP-34TLCC3 (i5-8365U)</span>
+              <span class="tag tag-blue">SSS workstation (i3-N305)</span>
+            </div>
+            <div class="col-title">SO / Plataforma</div>
+            <div class="tag-wrap">
+              <span class="tag tag-blue">Kali Linux</span><span class="tag tag-blue">Parrot OS</span><span class="tag tag-blue">Windows 11</span>
+            </div>
+          </div>
+          <div>
+            <div class="col-title">Herramientas Forenses</div>
+            <div class="tag-wrap">
+              <span class="tag tag-blue">Autopsy</span><span class="tag tag-blue">Sleuth Kit</span>
+              <span class="tag tag-blue">ADB (root)</span><span class="tag tag-blue">dc3dd</span>
+              <span class="tag tag-blue">HashDeep</span><span class="tag tag-blue">AFLogical</span>
+              <span class="tag tag-blue">MD5 / SHA-256</span>
+            </div>
+          </div>
+        </div>
+        <div class="section-title">Cadena de investigación — 8 pasos</div>
+        <div class="finding-row"><div class="finding-num">01</div><div class="finding-text">Línea de tiempo establecida con máxima precisión respecto a las fechas del incidente reportado</div></div>
+        <div class="finding-row"><div class="finding-num">02</div><div class="finding-text">Inspección visual del estado y configuración del dispositivo — línea base documentada antes de cualquier herramienta</div></div>
+        <div class="finding-row"><div class="finding-num">03</div><div class="finding-text"><strong>dc3dd</strong> utilizado para clonar imagen del dispositivo sin modificar el original — preserva la admisibilidad</div></div>
+        <div class="finding-row"><div class="finding-num">04</div><div class="finding-text">Recuperación de respaldo intentada via fuentes locales y en la nube usando el kit completo</div></div>
+        <div class="finding-row"><div class="finding-num">05</div><div class="finding-text"><strong>Hash MD5</strong> extraído de la aplicación WhatsApp via protocolo cadena de custodia HashDeep</div></div>
+        <div class="finding-row"><div class="finding-num">06</div><div class="finding-text">Capas de cifrado dual analizadas: <strong>MD5</strong> (integridad local) + <strong>protocolo E2EE Signal</strong> (certificados de sesión)</div></div>
+        <div class="finding-row"><div class="finding-num">07</div><div class="finding-text">Prueba en vivo de WhatsApp — número de la contraparte mostró <strong>certificado E2EE ausente</strong>. E2EE no puede eliminarse accidentalmente — la ausencia prueba eliminación de cuenta</div></div>
+        <div class="finding-row"><div class="finding-num">08</div><div class="finding-text">Descifrado MD5 del Motorola confirmó <strong>ambos certificados de seguridad intactos</strong> — probando que el dueño del dispositivo no fue el primero en eliminar la conversación</div></div>
+        <div class="verdict-box">
+          <div class="verdict-label">Conclusión Técnica</div>
+          <div class="verdict-text">La ausencia del certificado E2EE en el número de la contraparte — combinada con certificados duales intactos en el dispositivo del sujeto — constituye prueba criptográfica de que la parte contraria eliminó su cuenta. Cadena de evidencia preservada vía dc3dd + HashDeep desde adquisición hasta reporte. La evidencia digital aportada fue determinante para lograr sentencia condenatoria.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. CREDENCIALES FORENSES -->
+    <div class="section-title">Credenciales Forenses — Lo que Establecen Estos Casos</div>
+    <div class="creds-grid">
+      <div class="cred-card"><div class="cred-title">Diseño de instrumentos personalizados</div><div class="cred-desc">Construye dispositivos IoT de recolección de evidencia desde cero cuando ninguna herramienta comercial satisface la necesidad legal.</div></div>
+      <div class="cred-card"><div class="cred-title">Disciplina de cadena de custodia</div><div class="cred-desc">Imagen dc3dd, verificación HashDeep, SHA-256/MD5 — el protocolo resiste el escrutinio judicial.</div></div>
+      <div class="cred-card"><div class="cred-title">Razonamiento forense criptográfico</div><div class="cred-desc">Análisis del estado del certificado E2EE usado como prueba lógica de acción de una parte — criptografía aplicada en un argumento legal.</div></div>
+      <div class="cred-card"><div class="cred-title">Entorno forense de SO dual</div><div class="cred-desc">Kali + Parrot + Windows en dos máquinas — separa correctamente el análisis de los sistemas de referencia.</div></div>
+      <div class="cred-card"><div class="cred-title">Profundidad en plataforma móvil</div><div class="cred-desc">Acceso root ADB, extracción AFLogical de proveedor de contenido, internos de Android — no es herramienta superficial.</div></div>
+      <div class="cred-card"><div class="cred-title">Documentación como perito testigo</div><div class="cred-desc">Produce documentación de grado peritaje — formal, citada, legalmente estructurada.</div></div>
+    </div>
+  </section>
+
+  <!-- 7. ESTADÍSTICAS DE CODEBASE -->
+  <section id="stats-es">
+    <div class="section-title">Codebase — En Números</div>
+    <div class="stat-chips">
+      <div class="stat-chip"><div class="chip-val">340K</div><div class="chip-label">Líneas Totales</div></div>
+      <div class="stat-chip"><div class="chip-val">90,653</div><div class="chip-label">LOC de Autoría</div></div>
+      <div class="stat-chip"><div class="chip-val">2,053</div><div class="chip-label">Archivos Fuente</div></div>
+      <div class="stat-chip"><div class="chip-val">1</div><div class="chip-label">Desarrollador (Solo)</div></div>
+    </div>
+    <table class="lang-table">
+      <thead>
+        <tr>
+          <th>Lenguaje</th><th>Archivos</th><th>Código</th><th>Parte</th><th style="min-width:120px"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="lang-name">TypeScript</td><td class="lang-mono">267</td><td class="lang-mono">31,671</td><td class="lang-mono">35%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:35%;background:var(--teal)"></div></div></td></tr>
+        <tr><td class="lang-name">C / C++</td><td class="lang-mono">312</td><td class="lang-mono">20,690</td><td class="lang-mono">23%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:23%;background:var(--coral)"></div></div></td></tr>
+        <tr><td class="lang-name">Python</td><td class="lang-mono">84</td><td class="lang-mono">12,400</td><td class="lang-mono">14%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:14%;background:var(--blue)"></div></div></td></tr>
+        <tr><td class="lang-name">HTML / CSS</td><td class="lang-mono">190</td><td class="lang-mono">9,800</td><td class="lang-mono">11%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:11%;background:var(--amber)"></div></div></td></tr>
+        <tr><td class="lang-name">Arduino Sketch</td><td class="lang-mono">92</td><td class="lang-mono">5,145</td><td class="lang-mono">6%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:6%;background:var(--coral)"></div></div></td></tr>
+        <tr><td class="lang-name">Terraform / HCL</td><td class="lang-mono">14</td><td class="lang-mono">3,200</td><td class="lang-mono">4%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:4%;background:var(--amber)"></div></div></td></tr>
+        <tr><td class="lang-name">SQL / Prisma</td><td class="lang-mono">28</td><td class="lang-mono">2,800</td><td class="lang-mono">3%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:3%;background:var(--teal)"></div></div></td></tr>
+        <tr><td class="lang-name">Bash / Shell</td><td class="lang-mono">45</td><td class="lang-mono">2,400</td><td class="lang-mono">3%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:3%;background:var(--purple)"></div></div></td></tr>
+        <tr><td class="lang-name">Markdown</td><td class="lang-mono">120</td><td class="lang-mono">2,547</td><td class="lang-mono">3%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:3%;background:var(--text-ter)"></div></div></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8. ÁREAS DE EXPERTISE -->
+  <div class="section-title">Expertise — Lo que Diferencia Este Perfil</div>
+  <div class="insight-grid">
+    <div class="insight-card"><span class="insight-icon">⚙</span><div class="insight-title">Sin herramientas perfectas</div><div class="insight-desc">Construye CandyPOS cuando el POS comercial no encaja. Diseña PCBs personalizados cuando los sensores comerciales cuestan 100x.</div></div>
+    <div class="insight-card"><span class="insight-icon">↺</span><div class="insight-title">Pivotes entre dominios</div><div class="insight-desc">Pasa de depurar firmware a protocolo de evidencia legal a one-pager para inversores a presentación judicial — mismo día, sin colapso de contexto.</div></div>
+    <div class="insight-card"><span class="insight-icon">◈</span><div class="insight-title">Full-stack en solitario</div><div class="insight-desc">90,653 líneas de autoría en hardware, firmware, backend, frontend, cloud y DevOps. Sin traspasos. Propiedad total.</div></div>
+    <div class="insight-card"><span class="insight-icon">⬡</span><div class="insight-title">Consciente de restricciones</div><div class="insight-desc">Diseña para 3 meses de operación autónoma en campo, comunicaciones solo-LTE, cadena de suministro de reactivos mexicana y cumplimiento regulatorio de forma simultánea.</div></div>
+    <div class="insight-card"><span class="insight-icon">⊕</span><div class="insight-title">Inteligencia de mercado</div><div class="insight-desc">Detecta brechas 50:1 en contenido ciberseguridad ES/EN. Mapea demanda nearshore del corredor industrial Apodaca.</div></div>
+    <div class="insight-card"><span class="insight-icon">◉</span><div class="insight-title">Disciplina de producción</div><div class="insight-desc">SHA-256 cadena de custodia, constitución de entidad legal, piloto con SLA — no solo construido, sino construido para resistir escrutinio.</div></div>
+  </div>
+
+  <!-- 9. POSICIONAMIENTO NEARSHORE -->
+  <div class="section-title" style="margin-top:28px">Nearshore — Corredor Industrial Apodaca–Monterrey</div>
+  <div class="body-text">El corredor industrial Apodaca–Monterrey alberga operaciones de BMW, Kia, Caterpillar, Whirlpool y decenas de proveedores Tier 1/2. Las empresas estadounidenses necesitan profesionales técnicos que operen fluidamente a través de la frontera en idioma, cultura y zona horaria. La combinación de fluidez bilingüe + ingeniería embebida/cloud + habilidades de seguridad activas + credenciales forenses es esencialmente inexistente en el pool de talento local. Monterrey recibe el 38% de la IED de México. El déficit de talento TI del 77% significa que los profesionales calificados son más escasos que la demanda.</div>
+
+  <!-- PIE DE PÁGINA -->
+  <section id="contact-es">
+    <div class="quote-block">
+      <div class="quote-text">"Los gringos inventaron el término 'vibe coder'. Claramente nunca debuggearon un ESP32 a las 2am."</div>
+    </div>
+    <div class="footer">
+      <div class="footer-copy">SemillIA · 2026 · Monterrey, MX · semillia.online</div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<script>
+function switchLang(lang) {
+  // Update tab active states
+  document.querySelectorAll('.lang-tab').forEach(function(t) {
+    t.classList.remove('active');
+  });
+  var activeTab = document.querySelector('.lang-tab[onclick="switchLang(\'' + lang + '\')"]');
+  if (activeTab) activeTab.classList.add('active');
+
+  // Toggle content sections
+  var sections = document.querySelectorAll('.lang-section');
+  sections.forEach(function(s) {
+    s.style.display = 'none';
+  });
+  var target = document.getElementById('lang-' + lang);
+  if (target) target.style.display = 'block';
+
+  // Toggle nav bars
+  var navs = document.querySelectorAll('.sticky-nav');
+  navs.forEach(function(n) {
+    n.style.display = 'none';
+  });
+  var activeNav = document.getElementById('nav-' + lang);
+  if (activeNav) activeNav.style.display = 'flex';
+}
+
+// Initialize: show EN on load
+document.getElementById('lang-en').style.display = 'block';
+document.getElementById('nav-en').style.display = 'flex';
+</script>
+</body>
+</html>
