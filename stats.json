@@ -1,0 +1,58 @@
+{
+  "generated": "2026-03-29",
+  "total_lines": 666701,
+  "total_files": 4307,
+  "authored_code": 275571,
+  "authored_files": 1674,
+  "languages": [
+    {
+      "name": "TypeScript",
+      "files": 770,
+      "code": 101791,
+      "share": 37,
+      "color": "var(--teal)"
+    },
+    {
+      "name": "HTML / CSS",
+      "files": 180,
+      "code": 94956,
+      "share": 34,
+      "color": "var(--amber)"
+    },
+    {
+      "name": "C / C++",
+      "files": 380,
+      "code": 42223,
+      "share": 15,
+      "color": "var(--coral)"
+    },
+    {
+      "name": "Python",
+      "files": 92,
+      "code": 13266,
+      "share": 5,
+      "color": "var(--blue)"
+    },
+    {
+      "name": "Arduino Sketch",
+      "files": 138,
+      "code": 9007,
+      "share": 3,
+      "color": "var(--coral)"
+    },
+    {
+      "name": "Rust",
+      "files": 20,
+      "code": 8095,
+      "share": 3,
+      "color": "var(--coral)"
+    },
+    {
+      "name": "Bash / Shell",
+      "files": 61,
+      "code": 4444,
+      "share": 2,
+      "color": "var(--purple)"
+    }
+  ]
+}

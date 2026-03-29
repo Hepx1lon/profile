@@ -210,7 +210,9 @@
 <!-- ── STICKY NAV ── -->
 <nav class="sticky-nav" id="nav-en" data-lang="en">
   <a href="#profile-en">Profile</a>
+  <a href="#experience-en">Experience</a>
   <a href="#stack-en">Tech Stack</a>
+  <a href="#innovations-en">Innovations</a>
   <a href="#security-en">Security</a>
   <a href="#forensics-en">Forensics</a>
   <a href="#stats-en">Codebase Stats</a>
@@ -218,7 +220,9 @@
 </nav>
 <nav class="sticky-nav" id="nav-es" data-lang="es" style="display:none">
   <a href="#profile-es">Perfil</a>
+  <a href="#experience-es">Experiencia</a>
   <a href="#stack-es">Stack Técnico</a>
+  <a href="#innovations-es">Innovaciones</a>
   <a href="#security-es">Seguridad</a>
   <a href="#forensics-es">Forense</a>
   <a href="#stats-es">Estadísticas</a>
@@ -240,12 +244,74 @@
     </div>
     <div class="summary-box">
       <p>Bilingual (ES/EN) technical professional based in the Monterrey metro area, operating at a rare intersection: deep software and hardware engineering, active offensive security skills, and direct commercial exposure to the US nearshore industrial corridor — specifically the Apodaca–Monterrey manufacturing belt.</p>
-      <p>Builder by nature. Designs PCBs, writes firmware, builds cloud-native APIs, engineers IoT evidence instruments, and delivers court-grade forensic reports — all as a solo operator. 90,653 authored lines across 2,053 source files in production systems. Two peritajes delivered — one resulting in criminal conviction.</p>
+      <p>Builder by nature. Designs PCBs, writes firmware, builds cloud-native APIs, engineers IoT evidence instruments, and delivers court-grade forensic reports — all as a solo operator. 275,000+ authored lines across 1,600+ source files in production systems. Two peritajes delivered — one resulting in criminal conviction.</p>
       <p><strong>"Doesn't wait for the right tool to exist. Builds it."</strong></p>
     </div>
   </section>
 
-  <!-- 2. TECH STACK -->
+  <!-- 2. EXPERIENCE -->
+  <section id="experience-en">
+    <div class="section-title">Professional Experience</div>
+
+    <div class="case-card c1" style="margin-bottom:16px">
+      <div class="case-header" style="border-bottom:none">
+        <div class="case-num" style="color:var(--amber)">Founder &amp; Principal Engineer</div>
+        <div class="case-title">SemillIA</div>
+        <div class="case-sub">Patented autonomous water quality monitoring · Monterrey &amp; Chihuahua, México</div>
+      </div>
+      <div class="case-body" style="padding-top:0">
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Invented and built the first autonomous field instrument for arsenic detection in water using the Gutzeit gas-phase method — no commercial equivalent exists in the Mexican market.</div></div>
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Designed proprietary hardware end-to-end: PCB (KiCad 9), enclosures (FreeCAD 1.0), reagent carousel, gas-phase optical detection chamber — patent filed with IMPI.</div></div>
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Wrote and maintains 275,000+ authored lines across firmware (C/C++/Arduino), backend (NestJS/TypeScript), frontend (Angular), and cloud infrastructure (GCP).</div></div>
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Implemented full telemetry pipeline: ESP32 sensor → MQTT → InfluxDB time-series → NestJS API → Angular dashboard, with LTE for remote autonomous operation.</div></div>
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Developed computer vision pipeline with OpenCV and CIE LAB color spaces for automated colorimetric arsenic and free chlorine quantification.</div></div>
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Incorporated SemillIA Tecnología SAS; architecting toward SAPI de C.V. for institutional investment and national scaling.</div></div>
+      </div>
+    </div>
+
+    <div class="case-card c2" style="margin-bottom:16px">
+      <div class="case-header" style="border-bottom:none">
+        <div class="case-num" style="color:var(--teal)">Independent Security Investigator &amp; Digital Forensic Expert</div>
+        <div class="case-title">Cybersecurity &amp; Forensics Practice</div>
+        <div class="case-sub">Vulnerability assessments · Digital forensics · Expert witness · Monterrey, N.L.</div>
+      </div>
+      <div class="case-body" style="padding-top:0">
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Performs authorized vulnerability assessments and penetration tests for organizations in the Monterrey metro area.</div></div>
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Operates dual red/blue team capability: offensive reconnaissance and exploitation combined with defensive architecture review and incident response.</div></div>
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Produces court-admissible digital forensic reports under Mexican legal standards — two peritajes delivered, one resulting in criminal conviction.</div></div>
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Maintains strict chain of custody protocol (dc3dd imaging, HashDeep, SHA-256) from acquisition through final report.</div></div>
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Active casework under Ley Olimpia and applicable federal statutes — digital evidence for criminal proceedings.</div></div>
+      </div>
+    </div>
+
+    <div class="case-card c1" style="margin-bottom:16px">
+      <div class="case-header" style="border-bottom:none">
+        <div class="case-num" style="color:var(--purple)">IoT Solutions Engineer</div>
+        <div class="case-title">Municipal Water Management Projects</div>
+        <div class="case-sub">Water quality infrastructure · Terán, Cuauhtémoc, Parral · Chihuahua, México</div>
+      </div>
+      <div class="case-body" style="padding-top:0">
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Deployed monitoring infrastructure across three municipalities with distinct water quality profiles and infrastructure constraints.</div></div>
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Established foundational knowledge of NOM-127-SSA1-2021 compliance requirements and CONAGUA/SINA data ecosystems.</div></div>
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Built early versions of the telemetry platform that evolved into SemillIA's current production architecture.</div></div>
+      </div>
+    </div>
+
+    <div class="case-card c2" style="margin-bottom:16px">
+      <div class="case-header" style="border-bottom:none">
+        <div class="case-num" style="color:var(--coral)">Developer</div>
+        <div class="case-title">CandyPOS</div>
+        <div class="case-sub">Custom point-of-sale system · PocketBase + Electron + Alpine.js + Tailwind CSS</div>
+      </div>
+      <div class="case-body" style="padding-top:0">
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Built a complete POS application tailored for the Mexican market — PocketBase backend, Electron desktop shell, Alpine.js + Tailwind UI.</div></div>
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Designed for Mexican fiscal requirements and workflow patterns that generic POS software ignores.</div></div>
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Demonstrated the recurring professional pattern: "the right tool doesn't exist → build it."</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TECH STACK -->
   <section id="stack-en">
     <div class="section-title">Tech Stack — Full Vertical</div>
     <div class="stack-grid">
@@ -344,7 +410,60 @@
     </div>
   </div>
 
-  <!-- 4. RED + BLUE TEAM -->
+  <!-- 4. TECHNICAL INNOVATIONS -->
+  <section id="innovations-en">
+    <div class="section-title">Technical Innovations</div>
+
+    <div class="case-card c1" style="margin-bottom:16px">
+      <div class="case-header">
+        <div class="case-num" style="color:var(--amber)">Patent Filed — IMPI</div>
+        <div class="case-title">Autonomous Arsenic Detection System — SemillIA</div>
+      </div>
+      <div class="case-body">
+        <div class="body-text">Proprietary invention designed, fabricated, and integrated entirely as a solution to a real public health problem: arsenic contamination in wells across northern Mexico where no viable commercial monitoring option existed. First autonomous field instrument of its kind in the Mexican market using the Gutzeit gas-phase method.</div>
+        <div class="tag-wrap" style="margin-bottom:12px">
+          <span class="tag tag-coral">Proprietary hardware</span>
+          <span class="tag tag-coral">Patent pending (IMPI)</span>
+          <span class="tag tag-coral">No commercial equivalent</span>
+          <span class="tag tag-coral">Field-autonomous operation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card c2" style="margin-bottom:16px">
+      <div class="case-header">
+        <div class="case-num" style="color:var(--blue)">Novel Forensic Methodology</div>
+        <div class="case-title">E2EE Certificate State Analysis for Legal Proceedings</div>
+      </div>
+      <div class="case-body">
+        <div class="body-text">Developed a novel forensic legal argument using E2EE (Signal protocol) certificate state analysis on WhatsApp. The methodology establishes that the presence or absence of a certificate on a phone number constitutes cryptographic proof of account deletion order — admissible as expert technical evidence in Mexican criminal proceedings. First documented application of this methodology in Nuevo León.</div>
+        <div class="tag-wrap" style="margin-bottom:12px">
+          <span class="tag tag-blue">Applied cryptography</span>
+          <span class="tag tag-blue">Legal forensic argument</span>
+          <span class="tag tag-blue">First application in NL</span>
+          <span class="tag tag-blue">Criminal conviction achieved</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card c1" style="margin-bottom:16px">
+      <div class="case-header">
+        <div class="case-num" style="color:var(--teal)">Custom Evidence Instrument</div>
+        <div class="case-title">IoT Air Quality Monitor with Humidity Compensation</div>
+      </div>
+      <div class="case-body">
+        <div class="body-text">Designed and built a field-deployable air quality measurement instrument combining MQ2 gas detection with DHT11 humidity compensation — specifically for court-admissible evidence collection. The humidity compensation was a deliberate design decision to eliminate false positives caused by variable environmental conditions, which would otherwise compromise judicial admissibility.</div>
+        <div class="tag-wrap">
+          <span class="tag tag-coral">Purpose-built for legal evidence</span>
+          <span class="tag tag-coral">Humidity-compensated readings</span>
+          <span class="tag tag-coral">21-day autonomous deployment</span>
+          <span class="tag tag-coral">Court-admissible output</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. RED + BLUE TEAM -->
   <section id="security-en">
     <div class="section-title">Red + Blue Teamer</div>
     <div class="mode-badges">
@@ -491,29 +610,15 @@
   <!-- 7. CODEBASE STATS -->
   <section id="stats-en">
     <div class="section-title">Codebase — By the Numbers</div>
-    <div class="stat-chips">
-      <div class="stat-chip"><div class="chip-val">340K</div><div class="chip-label">Total Lines</div></div>
-      <div class="stat-chip"><div class="chip-val">90,653</div><div class="chip-label">Authored LOC</div></div>
-      <div class="stat-chip"><div class="chip-val">2,053</div><div class="chip-label">Source Files</div></div>
-      <div class="stat-chip"><div class="chip-val">1</div><div class="chip-label">Developer (Solo)</div></div>
-    </div>
+    <div class="stat-chips" id="chips-en"></div>
+    <div class="body-text" style="font-size:11px;color:var(--text-ter);font-family:'Space Mono',monospace;margin-bottom:16px" id="stats-meta-en"></div>
     <table class="lang-table">
       <thead>
         <tr>
           <th>Language</th><th>Files</th><th>Code</th><th>Share</th><th style="min-width:120px"></th>
         </tr>
       </thead>
-      <tbody>
-        <tr><td class="lang-name">TypeScript</td><td class="lang-mono">267</td><td class="lang-mono">31,671</td><td class="lang-mono">35%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:35%;background:var(--teal)"></div></div></td></tr>
-        <tr><td class="lang-name">C / C++</td><td class="lang-mono">312</td><td class="lang-mono">20,690</td><td class="lang-mono">23%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:23%;background:var(--coral)"></div></div></td></tr>
-        <tr><td class="lang-name">Python</td><td class="lang-mono">84</td><td class="lang-mono">12,400</td><td class="lang-mono">14%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:14%;background:var(--blue)"></div></div></td></tr>
-        <tr><td class="lang-name">HTML / CSS</td><td class="lang-mono">190</td><td class="lang-mono">9,800</td><td class="lang-mono">11%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:11%;background:var(--amber)"></div></div></td></tr>
-        <tr><td class="lang-name">Arduino Sketch</td><td class="lang-mono">92</td><td class="lang-mono">5,145</td><td class="lang-mono">6%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:6%;background:var(--coral)"></div></div></td></tr>
-        <tr><td class="lang-name">Terraform / HCL</td><td class="lang-mono">14</td><td class="lang-mono">3,200</td><td class="lang-mono">4%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:4%;background:var(--amber)"></div></div></td></tr>
-        <tr><td class="lang-name">SQL / Prisma</td><td class="lang-mono">28</td><td class="lang-mono">2,800</td><td class="lang-mono">3%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:3%;background:var(--teal)"></div></div></td></tr>
-        <tr><td class="lang-name">Bash / Shell</td><td class="lang-mono">45</td><td class="lang-mono">2,400</td><td class="lang-mono">3%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:3%;background:var(--purple)"></div></div></td></tr>
-        <tr><td class="lang-name">Markdown</td><td class="lang-mono">120</td><td class="lang-mono">2,547</td><td class="lang-mono">3%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:3%;background:var(--text-ter)"></div></div></td></tr>
-      </tbody>
+      <tbody id="lang-tbody-en"></tbody>
     </table>
   </section>
 
@@ -522,15 +627,36 @@
   <div class="insight-grid">
     <div class="insight-card"><span class="insight-icon">⚙</span><div class="insight-title">No perfect tools</div><div class="insight-desc">Builds CandyPOS when off-shelf POS doesn't fit. Designs custom PCBs when commercial sensors cost 100x.</div></div>
     <div class="insight-card"><span class="insight-icon">↺</span><div class="insight-title">Cross-domain pivots</div><div class="insight-desc">Flips from firmware debug to legal evidence protocol to investor one-pager to court filing — same day, no context collapse.</div></div>
-    <div class="insight-card"><span class="insight-icon">◈</span><div class="insight-title">Solo full-stack</div><div class="insight-desc">90,653 authored lines across hardware, firmware, backend, frontend, cloud, and DevOps. No hand-offs. Full ownership.</div></div>
+    <div class="insight-card"><span class="insight-icon">◈</span><div class="insight-title">Solo full-stack</div><div class="insight-desc">275,000+ authored lines across hardware, firmware, backend, frontend, cloud, and DevOps. No hand-offs. Full ownership.</div></div>
     <div class="insight-card"><span class="insight-icon">⬡</span><div class="insight-title">Constraint-aware</div><div class="insight-desc">Designs for 3-month autonomous field operation, LTE-only comms, Mexican reagent supply chain, and regulatory compliance simultaneously.</div></div>
     <div class="insight-card"><span class="insight-icon">⊕</span><div class="insight-title">Market intelligence</div><div class="insight-desc">Spots 50:1 Spanish/English cybersec content gaps. Maps Apodaca industrial corridor US nearshore demand.</div></div>
     <div class="insight-card"><span class="insight-icon">◉</span><div class="insight-title">Production discipline</div><div class="insight-desc">SHA-256 chain of custody, legal entity formation, SLA-backed pilot — not just built, but built to hold up under scrutiny.</div></div>
   </div>
 
   <!-- 9. NEARSHORE POSITIONING -->
-  <div class="section-title" style="margin-top:28px">Nearshore — Apodaca–Monterrey Industrial Corridor</div>
-  <div class="body-text">The Apodaca–Monterrey industrial corridor hosts BMW, Kia, Caterpillar, Whirlpool, and dozens of Tier 1/2 suppliers. US companies need technical professionals who operate fluently across the border in language, culture, and timezone. The combination of bilingual fluency + embedded/cloud engineering + active security skills + forensic credentials is essentially nonexistent in the local talent pool. Monterrey receives 38% of Mexico's FDI. The 77% IT talent deficit means qualified professionals are scarcer than the demand.</div>
+  <div class="section-title" style="margin-top:28px">Nearshore — Why This Profile Matters Here</div>
+  <div class="stack-grid" style="margin-bottom:20px">
+    <div class="stack-card sc-amber">
+      <div class="card-title">IT / OT Convergence Gap</div>
+      <div class="body-text" style="margin-bottom:8px">Nearshore manufacturers in the Apodaca–Monterrey corridor (BMW, Kia, Caterpillar, Whirlpool, Tier 1/2 suppliers) need professionals who bridge IT with OT — cloud APIs and dashboards on one side, sensors and industrial telemetry on the other. Most engineers live in one world or the other.</div>
+      <div class="body-text" style="margin-bottom:0"><strong>What I bring:</strong> Full vertical from ESP32 firmware and custom PCB design through MQTT/InfluxDB pipelines to Angular dashboards and GCP infrastructure — deployed in production across field conditions, not lab demos.</div>
+    </div>
+    <div class="stack-card sc-blue">
+      <div class="card-title">The Compliance Bridge</div>
+      <div class="body-text" style="margin-bottom:8px">US companies establishing Mexican operations need someone who navigates both regulatory environments. Mexican standards (NOM-127, CONAGUA/SINA, fiscal requirements) are unfamiliar territory for US-trained teams. Translating compliance across borders is its own skill.</div>
+      <div class="body-text" style="margin-bottom:0"><strong>What I bring:</strong> Direct experience with NOM-127-SSA1-2021 compliance, CONAGUA data ecosystems, Mexican legal entity formation (SAS → SAPI), B2B contract structures (MSA, SaaS licensing), and bilingual technical documentation that holds up on both sides.</div>
+    </div>
+    <div class="stack-card sc-coral">
+      <div class="card-title">The Spanish Cybersecurity Desert</div>
+      <div class="body-text" style="margin-bottom:8px">Spanish-language cybersecurity training and assessment capacity is underserved by ratios of 50:1 to 133:1 compared to English content. Nearshore companies need security assessments done locally, in-language, under the applicable legal framework — not outsourced to a US firm that doesn't understand Ley Olimpia or Mexican evidentiary standards.</div>
+      <div class="body-text" style="margin-bottom:0"><strong>What I bring:</strong> Active pentesting and vulnerability assessment practice, court-admissible forensic reports under Mexican law, chain-of-custody discipline, and the ability to produce peritajes that prosecutors can actually use.</div>
+    </div>
+    <div class="stack-card sc-teal">
+      <div class="card-title">The Talent Math</div>
+      <div class="body-text" style="margin-bottom:8px">Monterrey receives 38% of Mexico's foreign direct investment. 77% of IT employers in the metro area report difficulty finding qualified talent. The structural deficit is real — but the deeper gap is combinatorial: bilingual fluency + embedded/cloud engineering + active security skills + forensic legal credentials.</div>
+      <div class="body-text" style="margin-bottom:0"><strong>What I bring:</strong> That exact combination, operating as a solo practitioner with 275,000+ authored lines in production, two delivered peritajes, a patent filing, and direct commercial exposure to the industrial corridor where these companies actually operate.</div>
+    </div>
+  </div>
 
   <!-- FOOTER -->
   <section id="contact-en">
@@ -560,12 +686,74 @@
     </div>
     <div class="summary-box">
       <p>Profesional técnico bilingüe (ES/EN) con base en el área metropolitana de Monterrey, que opera en una intersección poco común: ingeniería profunda de software y hardware, habilidades activas en seguridad ofensiva, y exposición comercial directa al corredor industrial nearshore — específicamente el cinturón manufacturero Apodaca–Monterrey.</p>
-      <p>Constructor por naturaleza. Diseña PCBs, escribe firmware, construye APIs cloud-native, fabrica instrumentos IoT de evidencia y produce peritajes forenses con validez judicial — todo como operador individual. 90,653 líneas de código autoría propia en 2,053 archivos fuente en producción. Dos peritajes entregados — uno resultando en sentencia condenatoria.</p>
+      <p>Constructor por naturaleza. Diseña PCBs, escribe firmware, construye APIs cloud-native, fabrica instrumentos IoT de evidencia y produce peritajes forenses con validez judicial — todo como operador individual. 275,000+ líneas de código autoría propia en 1,600+ archivos fuente en producción. Dos peritajes entregados — uno resultando en sentencia condenatoria.</p>
       <p><strong>"No espera a que la herramienta correcta exista. La construye."</strong></p>
     </div>
   </section>
 
-  <!-- 2. STACK TÉCNICO -->
+  <!-- 2. EXPERIENCIA -->
+  <section id="experience-es">
+    <div class="section-title">Experiencia Profesional</div>
+
+    <div class="case-card c1" style="margin-bottom:16px">
+      <div class="case-header" style="border-bottom:none">
+        <div class="case-num" style="color:var(--amber)">Fundador e Ingeniero Principal</div>
+        <div class="case-title">SemillIA</div>
+        <div class="case-sub">Monitoreo autónomo de calidad del agua con patente en trámite · Monterrey y Chihuahua, México</div>
+      </div>
+      <div class="case-body" style="padding-top:0">
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Inventó y construyó el primer instrumento autónomo de campo para detección de arsénico en agua basado en el método Gutzeit de fase gaseosa — sin equivalente comercial en el mercado mexicano.</div></div>
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Diseñó hardware propietario de extremo a extremo: PCB (KiCad 9), gabinetes (FreeCAD 1.0), carrusel de reactivos, cámara de detección óptica de fase gaseosa — patente presentada ante IMPI.</div></div>
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Escribió y mantiene 275,000+ líneas de autoría en firmware (C/C++/Arduino), backend (NestJS/TypeScript), frontend (Angular) e infraestructura cloud (GCP).</div></div>
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Implementó pipeline completo de telemetría: ESP32 sensor → MQTT → InfluxDB series de tiempo → API NestJS → dashboard Angular, con LTE para operación autónoma remota.</div></div>
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Desarrolló pipeline de visión por computadora con OpenCV y espacios de color CIE LAB para cuantificación colorimétrica automatizada de arsénico y cloro libre.</div></div>
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Constituyó SemillIA Tecnología SAS; arquitectando hacia SAPI de C.V. para inversión institucional y escalamiento nacional.</div></div>
+      </div>
+    </div>
+
+    <div class="case-card c2" style="margin-bottom:16px">
+      <div class="case-header" style="border-bottom:none">
+        <div class="case-num" style="color:var(--teal)">Investigador Técnico de Seguridad Independiente y Perito Digital</div>
+        <div class="case-title">Práctica de Ciberseguridad y Forense</div>
+        <div class="case-sub">Evaluaciones de vulnerabilidad · Forense digital · Peritajes · Monterrey, N.L.</div>
+      </div>
+      <div class="case-body" style="padding-top:0">
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Realiza evaluaciones de vulnerabilidad autorizadas y pruebas de penetración para organizaciones en el área metropolitana de Monterrey.</div></div>
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Opera capacidad dual red/blue team: reconocimiento ofensivo y explotación combinados con revisión de arquitectura defensiva y respuesta a incidentes.</div></div>
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Produce peritajes forenses digitales admisibles en tribunal bajo estándares legales mexicanos — dos peritajes entregados, uno resultando en sentencia condenatoria.</div></div>
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Mantiene protocolo estricto de cadena de custodia (dc3dd imaging, HashDeep, SHA-256) desde adquisición hasta reporte final.</div></div>
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Casuística activa bajo Ley Olimpia y estatutos federales aplicables — evidencia digital para procedimientos penales.</div></div>
+      </div>
+    </div>
+
+    <div class="case-card c1" style="margin-bottom:16px">
+      <div class="case-header" style="border-bottom:none">
+        <div class="case-num" style="color:var(--purple)">Ingeniero de Soluciones IoT</div>
+        <div class="case-title">Proyectos Municipales de Agua</div>
+        <div class="case-sub">Infraestructura de gestión del agua · Terán, Cuauhtémoc, Parral · Chihuahua, México</div>
+      </div>
+      <div class="case-body" style="padding-top:0">
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Desplegó infraestructura de monitoreo en tres municipios con perfiles de calidad del agua e infraestructura distintos.</div></div>
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Estableció conocimiento fundacional de requisitos de cumplimiento NOM-127-SSA1-2021 y ecosistemas de datos CONAGUA/SINA.</div></div>
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Construyó versiones tempranas de la plataforma de telemetría que evolucionó a la arquitectura actual de SemillIA.</div></div>
+      </div>
+    </div>
+
+    <div class="case-card c2" style="margin-bottom:16px">
+      <div class="case-header" style="border-bottom:none">
+        <div class="case-num" style="color:var(--coral)">Desarrollador</div>
+        <div class="case-title">CandyPOS</div>
+        <div class="case-sub">Sistema punto de venta personalizado · PocketBase + Electron + Alpine.js + Tailwind CSS</div>
+      </div>
+      <div class="case-body" style="padding-top:0">
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Construyó aplicación POS completa adaptada al mercado mexicano — backend PocketBase, shell de escritorio Electron, UI Alpine.js + Tailwind.</div></div>
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Diseñado para requisitos fiscales mexicanos y patrones de flujo de trabajo que el software POS genérico ignora.</div></div>
+        <div class="bullet"><span class="bullet-arrow">></span><div class="bullet-text">Demostró el patrón profesional recurrente: "la herramienta correcta no existe → constrúyela."</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. STACK TÉCNICO -->
   <section id="stack-es">
     <div class="section-title">Stack Técnico — Vertical Completo</div>
     <div class="stack-grid">
@@ -664,7 +852,60 @@
     </div>
   </div>
 
-  <!-- 4. EQUIPO ROJO + AZUL -->
+  <!-- 4. INNOVACIONES TÉCNICAS -->
+  <section id="innovations-es">
+    <div class="section-title">Innovaciones Técnicas Destacadas</div>
+
+    <div class="case-card c1" style="margin-bottom:16px">
+      <div class="case-header">
+        <div class="case-num" style="color:var(--amber)">Patente en Trámite — IMPI</div>
+        <div class="case-title">Sistema Autónomo de Detección de Arsénico — SemillIA</div>
+      </div>
+      <div class="case-body">
+        <div class="body-text">Invención propietaria diseñada, fabricada e integrada íntegramente como solución a un problema real de salud pública: contaminación por arsénico en pozos del norte de México donde no existían opciones comerciales viables de monitoreo. Primer instrumento autónomo de campo de su tipo en el mercado mexicano usando el método Gutzeit de fase gaseosa.</div>
+        <div class="tag-wrap" style="margin-bottom:12px">
+          <span class="tag tag-coral">Hardware propietario</span>
+          <span class="tag tag-coral">Patente en trámite (IMPI)</span>
+          <span class="tag tag-coral">Sin equivalente comercial</span>
+          <span class="tag tag-coral">Operación autónoma en campo</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card c2" style="margin-bottom:16px">
+      <div class="case-header">
+        <div class="case-num" style="color:var(--blue)">Metodología Forense Novedosa</div>
+        <div class="case-title">Análisis de Estado de Certificados E2EE para Procedimientos Legales</div>
+      </div>
+      <div class="case-body">
+        <div class="body-text">Desarrolló un argumento forense legal novedoso usando análisis de estado de certificados E2EE (protocolo Signal) de WhatsApp. La metodología establece que la presencia o ausencia de certificado en un número telefónico constituye prueba criptográfica de orden de eliminación de cuenta — admisible como evidencia técnica pericial en procedimientos penales mexicanos. Primera aplicación documentada de esta metodología en Nuevo León.</div>
+        <div class="tag-wrap" style="margin-bottom:12px">
+          <span class="tag tag-blue">Criptografía aplicada</span>
+          <span class="tag tag-blue">Argumento forense legal</span>
+          <span class="tag tag-blue">Primera aplicación en NL</span>
+          <span class="tag tag-blue">Sentencia condenatoria lograda</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card c1" style="margin-bottom:16px">
+      <div class="case-header">
+        <div class="case-num" style="color:var(--teal)">Instrumento de Evidencia Personalizado</div>
+        <div class="case-title">Monitor IoT de Calidad del Aire con Compensación de Humedad</div>
+      </div>
+      <div class="case-body">
+        <div class="body-text">Diseñó y construyó un instrumento de medición de calidad del aire desplegable en campo combinando detección de gas MQ2 con compensación de humedad DHT11 — específicamente para recolección de evidencia admisible en tribunal. La compensación de humedad fue una decisión de diseño deliberada para eliminar falsos positivos causados por condiciones ambientales variables, lo cual de otra forma comprometería la admisibilidad judicial.</div>
+        <div class="tag-wrap">
+          <span class="tag tag-coral">Construido para evidencia legal</span>
+          <span class="tag tag-coral">Lecturas con compensación de humedad</span>
+          <span class="tag tag-coral">Despliegue autónomo de 21 días</span>
+          <span class="tag tag-coral">Salida admisible en tribunal</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. EQUIPO ROJO + AZUL -->
   <section id="security-es">
     <div class="section-title">Equipo Rojo + Azul</div>
     <div class="mode-badges">
@@ -811,29 +1052,15 @@
   <!-- 7. ESTADÍSTICAS DE CODEBASE -->
   <section id="stats-es">
     <div class="section-title">Codebase — En Números</div>
-    <div class="stat-chips">
-      <div class="stat-chip"><div class="chip-val">340K</div><div class="chip-label">Líneas Totales</div></div>
-      <div class="stat-chip"><div class="chip-val">90,653</div><div class="chip-label">LOC de Autoría</div></div>
-      <div class="stat-chip"><div class="chip-val">2,053</div><div class="chip-label">Archivos Fuente</div></div>
-      <div class="stat-chip"><div class="chip-val">1</div><div class="chip-label">Desarrollador (Solo)</div></div>
-    </div>
+    <div class="stat-chips" id="chips-es"></div>
+    <div class="body-text" style="font-size:11px;color:var(--text-ter);font-family:'Space Mono',monospace;margin-bottom:16px" id="stats-meta-es"></div>
     <table class="lang-table">
       <thead>
         <tr>
           <th>Lenguaje</th><th>Archivos</th><th>Código</th><th>Parte</th><th style="min-width:120px"></th>
         </tr>
       </thead>
-      <tbody>
-        <tr><td class="lang-name">TypeScript</td><td class="lang-mono">267</td><td class="lang-mono">31,671</td><td class="lang-mono">35%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:35%;background:var(--teal)"></div></div></td></tr>
-        <tr><td class="lang-name">C / C++</td><td class="lang-mono">312</td><td class="lang-mono">20,690</td><td class="lang-mono">23%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:23%;background:var(--coral)"></div></div></td></tr>
-        <tr><td class="lang-name">Python</td><td class="lang-mono">84</td><td class="lang-mono">12,400</td><td class="lang-mono">14%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:14%;background:var(--blue)"></div></div></td></tr>
-        <tr><td class="lang-name">HTML / CSS</td><td class="lang-mono">190</td><td class="lang-mono">9,800</td><td class="lang-mono">11%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:11%;background:var(--amber)"></div></div></td></tr>
-        <tr><td class="lang-name">Arduino Sketch</td><td class="lang-mono">92</td><td class="lang-mono">5,145</td><td class="lang-mono">6%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:6%;background:var(--coral)"></div></div></td></tr>
-        <tr><td class="lang-name">Terraform / HCL</td><td class="lang-mono">14</td><td class="lang-mono">3,200</td><td class="lang-mono">4%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:4%;background:var(--amber)"></div></div></td></tr>
-        <tr><td class="lang-name">SQL / Prisma</td><td class="lang-mono">28</td><td class="lang-mono">2,800</td><td class="lang-mono">3%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:3%;background:var(--teal)"></div></div></td></tr>
-        <tr><td class="lang-name">Bash / Shell</td><td class="lang-mono">45</td><td class="lang-mono">2,400</td><td class="lang-mono">3%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:3%;background:var(--purple)"></div></div></td></tr>
-        <tr><td class="lang-name">Markdown</td><td class="lang-mono">120</td><td class="lang-mono">2,547</td><td class="lang-mono">3%</td><td class="lang-bar-wrap"><div class="lang-bar-track"><div class="lang-bar-fill" style="width:3%;background:var(--text-ter)"></div></div></td></tr>
-      </tbody>
+      <tbody id="lang-tbody-es"></tbody>
     </table>
   </section>
 
@@ -842,15 +1069,36 @@
   <div class="insight-grid">
     <div class="insight-card"><span class="insight-icon">⚙</span><div class="insight-title">Sin herramientas perfectas</div><div class="insight-desc">Construye CandyPOS cuando el POS comercial no encaja. Diseña PCBs personalizados cuando los sensores comerciales cuestan 100x.</div></div>
     <div class="insight-card"><span class="insight-icon">↺</span><div class="insight-title">Pivotes entre dominios</div><div class="insight-desc">Pasa de depurar firmware a protocolo de evidencia legal a one-pager para inversores a presentación judicial — mismo día, sin colapso de contexto.</div></div>
-    <div class="insight-card"><span class="insight-icon">◈</span><div class="insight-title">Full-stack en solitario</div><div class="insight-desc">90,653 líneas de autoría en hardware, firmware, backend, frontend, cloud y DevOps. Sin traspasos. Propiedad total.</div></div>
+    <div class="insight-card"><span class="insight-icon">◈</span><div class="insight-title">Full-stack en solitario</div><div class="insight-desc">275,000+ líneas de autoría en hardware, firmware, backend, frontend, cloud y DevOps. Sin traspasos. Propiedad total.</div></div>
     <div class="insight-card"><span class="insight-icon">⬡</span><div class="insight-title">Consciente de restricciones</div><div class="insight-desc">Diseña para 3 meses de operación autónoma en campo, comunicaciones solo-LTE, cadena de suministro de reactivos mexicana y cumplimiento regulatorio de forma simultánea.</div></div>
     <div class="insight-card"><span class="insight-icon">⊕</span><div class="insight-title">Inteligencia de mercado</div><div class="insight-desc">Detecta brechas 50:1 en contenido ciberseguridad ES/EN. Mapea demanda nearshore del corredor industrial Apodaca.</div></div>
     <div class="insight-card"><span class="insight-icon">◉</span><div class="insight-title">Disciplina de producción</div><div class="insight-desc">SHA-256 cadena de custodia, constitución de entidad legal, piloto con SLA — no solo construido, sino construido para resistir escrutinio.</div></div>
   </div>
 
   <!-- 9. POSICIONAMIENTO NEARSHORE -->
-  <div class="section-title" style="margin-top:28px">Nearshore — Corredor Industrial Apodaca–Monterrey</div>
-  <div class="body-text">El corredor industrial Apodaca–Monterrey alberga operaciones de BMW, Kia, Caterpillar, Whirlpool y decenas de proveedores Tier 1/2. Las empresas estadounidenses necesitan profesionales técnicos que operen fluidamente a través de la frontera en idioma, cultura y zona horaria. La combinación de fluidez bilingüe + ingeniería embebida/cloud + habilidades de seguridad activas + credenciales forenses es esencialmente inexistente en el pool de talento local. Monterrey recibe el 38% de la IED de México. El déficit de talento TI del 77% significa que los profesionales calificados son más escasos que la demanda.</div>
+  <div class="section-title" style="margin-top:28px">Nearshore — Por Qué Este Perfil Importa Aquí</div>
+  <div class="stack-grid" style="margin-bottom:20px">
+    <div class="stack-card sc-amber">
+      <div class="card-title">Brecha de Convergencia IT / OT</div>
+      <div class="body-text" style="margin-bottom:8px">Los fabricantes nearshore del corredor Apodaca–Monterrey (BMW, Kia, Caterpillar, Whirlpool, proveedores Tier 1/2) necesitan profesionales que conecten IT con OT — APIs cloud y dashboards por un lado, sensores y telemetría industrial por el otro. La mayoría de los ingenieros viven en un mundo o en el otro.</div>
+      <div class="body-text" style="margin-bottom:0"><strong>Lo que aporto:</strong> Vertical completo desde firmware ESP32 y diseño de PCB personalizado, pasando por pipelines MQTT/InfluxDB, hasta dashboards Angular e infraestructura GCP — desplegado en producción en condiciones de campo, no demos de laboratorio.</div>
+    </div>
+    <div class="stack-card sc-blue">
+      <div class="card-title">El Puente de Cumplimiento</div>
+      <div class="body-text" style="margin-bottom:8px">Las empresas estadounidenses que establecen operaciones mexicanas necesitan a alguien que navegue ambos entornos regulatorios. Los estándares mexicanos (NOM-127, CONAGUA/SINA, requisitos fiscales) son territorio desconocido para equipos formados en EE.UU. Traducir cumplimiento entre fronteras es una habilidad en sí misma.</div>
+      <div class="body-text" style="margin-bottom:0"><strong>Lo que aporto:</strong> Experiencia directa con cumplimiento NOM-127-SSA1-2021, ecosistemas de datos CONAGUA, constitución de entidades legales mexicanas (SAS → SAPI), estructuras de contratos B2B (MSA, licenciamiento SaaS) y documentación técnica bilingüe que se sostiene en ambos lados.</div>
+    </div>
+    <div class="stack-card sc-coral">
+      <div class="card-title">El Desierto de Ciberseguridad en Español</div>
+      <div class="body-text" style="margin-bottom:8px">La capacitación y evaluación de ciberseguridad en español está subatendida en ratios de 50:1 a 133:1 comparado con contenido en inglés. Las empresas nearshore necesitan evaluaciones de seguridad hechas localmente, en idioma, bajo el marco legal aplicable — no tercerizadas a una firma estadounidense que no entiende la Ley Olimpia ni los estándares probatorios mexicanos.</div>
+      <div class="body-text" style="margin-bottom:0"><strong>Lo que aporto:</strong> Práctica activa de pentesting y evaluación de vulnerabilidades, reportes forenses admisibles en tribunal bajo ley mexicana, disciplina de cadena de custodia y la capacidad de producir peritajes que los fiscales realmente pueden utilizar.</div>
+    </div>
+    <div class="stack-card sc-teal">
+      <div class="card-title">La Matemática del Talento</div>
+      <div class="body-text" style="margin-bottom:8px">Monterrey recibe el 38% de la inversión extranjera directa de México. El 77% de los empleadores TI del área metropolitana reportan dificultad para encontrar talento calificado. El déficit estructural es real — pero la brecha más profunda es combinatoria: fluidez bilingüe + ingeniería embebida/cloud + habilidades de seguridad activas + credenciales forenses legales.</div>
+      <div class="body-text" style="margin-bottom:0"><strong>Lo que aporto:</strong> Exactamente esa combinación, operando como profesional independiente con 275,000+ líneas de autoría en producción, dos peritajes entregados, una solicitud de patente y exposición comercial directa al corredor industrial donde estas empresas realmente operan.</div>
+    </div>
+  </div>
 
   <!-- PIE DE PÁGINA -->
   <section id="contact-es">
@@ -867,31 +1115,94 @@
 
 <script>
 function switchLang(lang) {
-  // Update tab active states
-  document.querySelectorAll('.lang-tab').forEach(function(t) {
-    t.classList.remove('active');
-  });
+  document.querySelectorAll('.lang-tab').forEach(function(t) { t.classList.remove('active'); });
   var activeTab = document.querySelector('.lang-tab[onclick="switchLang(\'' + lang + '\')"]');
   if (activeTab) activeTab.classList.add('active');
-
-  // Toggle content sections
-  var sections = document.querySelectorAll('.lang-section');
-  sections.forEach(function(s) {
-    s.style.display = 'none';
-  });
+  document.querySelectorAll('.lang-section').forEach(function(s) { s.style.display = 'none'; });
   var target = document.getElementById('lang-' + lang);
   if (target) target.style.display = 'block';
-
-  // Toggle nav bars
-  var navs = document.querySelectorAll('.sticky-nav');
-  navs.forEach(function(n) {
-    n.style.display = 'none';
-  });
+  document.querySelectorAll('.sticky-nav').forEach(function(n) { n.style.display = 'none'; });
   var activeNav = document.getElementById('nav-' + lang);
   if (activeNav) activeNav.style.display = 'flex';
 }
 
-// Initialize: show EN on load
+function fmt(n) { return n.toLocaleString('en-US'); }
+
+function makeChip(val, label) {
+  var chip = document.createElement('div'); chip.className = 'stat-chip';
+  var v = document.createElement('div'); v.className = 'chip-val'; v.textContent = val;
+  var l = document.createElement('div'); l.className = 'chip-label'; l.textContent = label;
+  chip.appendChild(v); chip.appendChild(l);
+  return chip;
+}
+
+function makeLangRow(row) {
+  var tr = document.createElement('tr');
+  var td1 = document.createElement('td'); td1.className = 'lang-name'; td1.textContent = row.name;
+  var td2 = document.createElement('td'); td2.className = 'lang-mono'; td2.textContent = fmt(row.files);
+  var td3 = document.createElement('td'); td3.className = 'lang-mono'; td3.textContent = fmt(row.code);
+  var td4 = document.createElement('td'); td4.className = 'lang-mono'; td4.textContent = row.share + '%';
+  var td5 = document.createElement('td'); td5.className = 'lang-bar-wrap';
+  var track = document.createElement('div'); track.className = 'lang-bar-track';
+  var fill = document.createElement('div'); fill.className = 'lang-bar-fill';
+  fill.style.width = row.share + '%'; fill.style.background = row.color;
+  track.appendChild(fill); td5.appendChild(track);
+  tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4); tr.appendChild(td5);
+  return tr;
+}
+
+function renderStats(data) {
+  var labels = {
+    en: {
+      total: 'Total Lines', authored: 'Authored Code', files: 'Source Files', solo: 'Developer (Solo)',
+      meta: 'These numbers go up the longer I work. Last computed: ' + data.generated
+    },
+    es: {
+      total: 'Lineas Totales', authored: 'Codigo de Autoria', files: 'Archivos Fuente', solo: 'Desarrollador (Solo)',
+      meta: 'Estos numeros suben mientras mas trabajo. Ultima actualizacion: ' + data.generated
+    }
+  };
+
+  ['en', 'es'].forEach(function(lang) {
+    var l = labels[lang];
+    var chips = document.getElementById('chips-' + lang);
+    if (chips) {
+      chips.textContent = '';
+      chips.appendChild(makeChip(Math.round(data.total_lines / 1000) + 'K', l.total));
+      chips.appendChild(makeChip(fmt(data.authored_code), l.authored));
+      chips.appendChild(makeChip(fmt(data.authored_files), l.files));
+      chips.appendChild(makeChip('1', l.solo));
+    }
+    var meta = document.getElementById('stats-meta-' + lang);
+    if (meta) meta.textContent = l.meta;
+
+    var tbody = document.getElementById('lang-tbody-' + lang);
+    if (tbody) {
+      tbody.textContent = '';
+      data.languages.forEach(function(row) { tbody.appendChild(makeLangRow(row)); });
+    }
+  });
+}
+
+fetch('stats.json')
+  .then(function(r) { return r.json(); })
+  .then(renderStats)
+  .catch(function() {
+    renderStats({
+      generated: '\u2014', total_lines: 666000, total_files: 4300,
+      authored_code: 275000, authored_files: 1674,
+      languages: [
+        { name: 'TypeScript', files: 770, code: 101791, share: 37, color: 'var(--teal)' },
+        { name: 'HTML / CSS', files: 180, code: 94956, share: 34, color: 'var(--amber)' },
+        { name: 'C / C++', files: 380, code: 42223, share: 15, color: 'var(--coral)' },
+        { name: 'Python', files: 92, code: 13266, share: 5, color: 'var(--blue)' },
+        { name: 'Arduino Sketch', files: 138, code: 9007, share: 3, color: 'var(--coral)' },
+        { name: 'Rust', files: 20, code: 8095, share: 3, color: 'var(--coral)' },
+        { name: 'Bash / Shell', files: 61, code: 4444, share: 2, color: 'var(--purple)' }
+      ]
+    });
+  });
+
 document.getElementById('lang-en').style.display = 'block';
 document.getElementById('nav-en').style.display = 'flex';
 </script>
