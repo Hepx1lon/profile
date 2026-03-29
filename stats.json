@@ -1,8 +1,8 @@
 {
   "generated": "2026-03-29",
-  "total_lines": 666701,
+  "total_lines": 666766,
   "total_files": 4307,
-  "authored_code": 275571,
+  "authored_code": 275643,
   "authored_files": 1674,
   "languages": [
     {
@@ -15,7 +15,7 @@
     {
       "name": "HTML / CSS",
       "files": 180,
-      "code": 94956,
+      "code": 95028,
       "share": 34,
       "color": "var(--amber)"
     },
